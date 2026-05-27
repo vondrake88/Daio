@@ -1,0 +1,677 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Customer"
+             xmlns:conv="clr-namespace:Daio.Converters"
+             x:DataType="vm:SheetCalculatorViewModel"
+             x:Class="Daio.Views.Customer.SheetCalculatorPage"
+             Title="Calculator Foi Tablă"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <ContentPage.Resources>
+        <conv:BoolToOpacityConverter x:Key="BoolToOpacityConverter" />
+        <conv:IsNotNullConverter     x:Key="IsNotNullConverter" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- ── Progress bar ──────────────────────────────────────────────── -->
+        <VerticalStackLayout Grid.Row="0" Padding="16,12,16,0" Spacing="6">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+                <BoxView Grid.Column="0" HeightRequest="4" CornerRadius="2" BackgroundColor="{StaticResource Primary}" />
+                <BoxView Grid.Column="1" HeightRequest="4" CornerRadius="2">
+                    <BoxView.Triggers>
+                        <DataTrigger TargetType="BoxView" Binding="{Binding IsStep1}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray200}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="BoxView" Binding="{Binding IsStep1}" Value="False">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                        </DataTrigger>
+                    </BoxView.Triggers>
+                </BoxView>
+                <BoxView Grid.Column="2" HeightRequest="4" CornerRadius="2">
+                    <BoxView.Triggers>
+                        <DataTrigger TargetType="BoxView" Binding="{Binding IsStep3}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="BoxView" Binding="{Binding IsStep3}" Value="False">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray200}" />
+                        </DataTrigger>
+                    </BoxView.Triggers>
+                </BoxView>
+            </Grid>
+            <Label FontSize="12" TextColor="{StaticResource Gray500}">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsStep1}" Value="True">
+                        <Setter Property="Text" Value="Pasul 1 din 3 — Model și specificații" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsStep2}" Value="True">
+                        <Setter Property="Text" Value="Pasul 2 din 3 — Dimensiuni acoperiș" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsStep3}" Value="True">
+                        <Setter Property="Text" Value="Pasul 3 din 3 — Rezultat calcul" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+        </VerticalStackLayout>
+
+        <!-- ── Back button ───────────────────────────────────────────────── -->
+        <Grid Grid.Row="1" IsVisible="{Binding ShowBack}" Padding="8,4,8,0">
+            <Button Text="← Înapoi" Command="{Binding BackCommand}"
+                    BackgroundColor="Transparent" TextColor="{StaticResource Accent}"
+                    FontSize="13" HorizontalOptions="Start" HeightRequest="36" />
+        </Grid>
+
+        <!-- ══════════════════════════════════════════════════════════════════
+             STEP 1 — Model, Finisaj, Grosime, Culoare
+             ══════════════════════════════════════════════════════════════════ -->
+        <ScrollView Grid.Row="2" IsVisible="{Binding IsStep1}">
+            <VerticalStackLayout Padding="16,8,16,32" Spacing="20">
+
+                <!-- MODEL grid -->
+                <Label Text="Model Bilka" FontSize="15" FontFamily="OpenSansSemibold"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+
+                <CollectionView ItemsSource="{Binding Models}" SelectionMode="None">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="2"
+                                         HorizontalItemSpacing="8" VerticalItemSpacing="8" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:BilkaModel">
+                            <Border StrokeShape="RoundRectangle 12" StrokeThickness="2"
+                                    Padding="12" HeightRequest="90">
+                                <Border.BackgroundColor>
+                                    <AppThemeBinding Light="{StaticResource Gray100}" Dark="{StaticResource Gray600}" />
+                                </Border.BackgroundColor>
+                                <Border.Stroke>
+                                    <AppThemeBinding Light="{StaticResource Gray200}" Dark="{StaticResource Gray500}" />
+                                </Border.Stroke>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectModelCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border"
+                                                 Binding="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectedModel}"
+                                                 Value="{Binding .}">
+                                        <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                        <Setter Property="BackgroundColor" Value="#FFF3F3" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <VerticalStackLayout Spacing="3" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}" FontSize="14" FontFamily="OpenSansSemibold"
+                                           TextColor="{StaticResource Accent}" />
+                                    <Label Text="{Binding Specs}" FontSize="11" TextColor="{StaticResource Gray500}" />
+                                    <Label FontSize="11" TextColor="{StaticResource Gray400}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="de la " />
+                                                <Span Text="{Binding BasePricePerMp, StringFormat='{0:N0}'}" FontFamily="OpenSansSemibold" />
+                                                <Span Text=" lei/mp" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- FINISAJ + GROSIME + CULORI — visible only after model selected -->
+                <VerticalStackLayout Spacing="20" IsVisible="{Binding ShowProductConfig}">
+
+                    <!-- Separator -->
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource Gray200}" />
+
+                    <!-- FINISAJ -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Finisaj" FontSize="15" FontFamily="OpenSansSemibold"
+                               TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+
+                        <!-- Row 1: Lucios · Mat · Grande Mat -->
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                            <!-- Lucios -->
+                            <Border Grid.Column="0" StrokeShape="RoundRectangle 10" StrokeThickness="2" Padding="10,12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectFinisajCommand}" CommandParameter="Lucios" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Lucios">
+                                        <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                        <Setter Property="BackgroundColor" Value="#FFF3F3" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Mat">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Grande Mat">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Wood">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Magnelis">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="✨" FontSize="18" HorizontalOptions="Center" />
+                                    <Label Text="Lucios" FontSize="12" FontFamily="OpenSansSemibold"
+                                           TextColor="{StaticResource Accent}" HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <!-- Mat -->
+                            <Border Grid.Column="1" StrokeShape="RoundRectangle 10" StrokeThickness="2" Padding="10,12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectFinisajCommand}" CommandParameter="Mat" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Mat">
+                                        <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                        <Setter Property="BackgroundColor" Value="#FFF3F3" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Lucios">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Grande Mat">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Wood">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Magnelis">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="🔲" FontSize="18" HorizontalOptions="Center" />
+                                    <Label Text="Mat" FontSize="12" FontFamily="OpenSansSemibold"
+                                           TextColor="{StaticResource Accent}" HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <!-- Grande Mat -->
+                            <Border Grid.Column="2" StrokeShape="RoundRectangle 10" StrokeThickness="2" Padding="10,12"
+                                    Opacity="{Binding GrandeMatDisponibil, Converter={StaticResource BoolToOpacityConverter}}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectFinisajCommand}" CommandParameter="Grande Mat" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Grande Mat">
+                                        <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                        <Setter Property="BackgroundColor" Value="#FFF3F3" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Lucios">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Mat">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Wood">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Magnelis">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="🌑" FontSize="18" HorizontalOptions="Center" />
+                                    <Label Text="Grande Mat" FontSize="11" FontFamily="OpenSansSemibold"
+                                           TextColor="{StaticResource Accent}" HorizontalOptions="Center" />
+                                    <Label Text="doar 0.50mm" FontSize="9" TextColor="{StaticResource Gray400}"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+
+                        <!-- Row 2: Wood · Magnelis -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <!-- Wood -->
+                            <Border Grid.Column="0" StrokeShape="RoundRectangle 10" StrokeThickness="2" Padding="10,12"
+                                    Opacity="{Binding WoodDisponibil, Converter={StaticResource BoolToOpacityConverter}}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectFinisajCommand}" CommandParameter="Wood" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Wood">
+                                        <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                        <Setter Property="BackgroundColor" Value="#FFF3F3" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Lucios">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Mat">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Grande Mat">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Magnelis">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="🪵" FontSize="18" HorizontalOptions="Center" />
+                                    <Label Text="Wood" FontSize="12" FontFamily="OpenSansSemibold"
+                                           TextColor="{StaticResource Accent}" HorizontalOptions="Center" />
+                                    <Label Text="doar 0.50mm" FontSize="9" TextColor="{StaticResource Gray400}"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <!-- Magnelis -->
+                            <Border Grid.Column="1" StrokeShape="RoundRectangle 10" StrokeThickness="2" Padding="10,12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectFinisajCommand}" CommandParameter="Magnelis" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Magnelis">
+                                        <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                        <Setter Property="BackgroundColor" Value="#FFF3F3" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Lucios">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Mat">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Grande Mat">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Finisaj}" Value="Wood">
+                                        <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="🔩" FontSize="18" HorizontalOptions="Center" />
+                                    <Label Text="Magnelis" FontSize="12" FontFamily="OpenSansSemibold"
+                                           TextColor="{StaticResource Accent}" HorizontalOptions="Center" />
+                                    <Label Text="zinc-magneziu" FontSize="9" TextColor="{StaticResource Gray400}"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- GROSIME -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Grosime (mm)" FontSize="15" FontFamily="OpenSansSemibold"
+                               TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                        <CollectionView ItemsSource="{Binding Thicknesses}" SelectionMode="None">
+                            <CollectionView.ItemsLayout>
+                                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="8" />
+                            </CollectionView.ItemsLayout>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Border StrokeShape="RoundRectangle 8" StrokeThickness="2"
+                                            Padding="20,12" MinimumWidthRequest="70">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectGrosimeCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border"
+                                                         Binding="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Grosime}"
+                                                         Value="{Binding .}">
+                                                <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                                <Setter Property="BackgroundColor" Value="#FFF3F3" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Border.BackgroundColor>
+                                            <AppThemeBinding Light="{StaticResource Gray100}" Dark="{StaticResource Gray600}" />
+                                        </Border.BackgroundColor>
+                                        <Border.Stroke>
+                                            <AppThemeBinding Light="{StaticResource Gray200}" Dark="{StaticResource Gray500}" />
+                                        </Border.Stroke>
+                                        <Label Text="{Binding .}" FontSize="14" FontFamily="OpenSansSemibold"
+                                               TextColor="{StaticResource Accent}" HorizontalOptions="Center" />
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <!-- CULOARE -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Culoare" FontSize="15" FontFamily="OpenSansSemibold"
+                               TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+
+                        <!-- Selected color preview -->
+                        <Border IsVisible="{Binding SelectedColor, Converter={StaticResource IsNotNullConverter}}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                                StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="12,10">
+                            <Grid ColumnDefinitions="36,*">
+                                <Border Grid.Column="0"
+                                        BackgroundColor="{Binding SelectedColor.Swatch}"
+                                        StrokeShape="RoundRectangle 6"
+                                        Stroke="{StaticResource Gray300}"
+                                        WidthRequest="36" HeightRequest="28" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding SelectedColor.Label}"
+                                       FontSize="13" FontFamily="OpenSansSemibold"
+                                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
+                                       VerticalOptions="Center" Margin="10,0,0,0" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Color swatches grid -->
+                        <CollectionView ItemsSource="{Binding Colors}" SelectionMode="None">
+                            <CollectionView.ItemsLayout>
+                                <GridItemsLayout Orientation="Vertical" Span="4"
+                                                 HorizontalItemSpacing="6" VerticalItemSpacing="6" />
+                            </CollectionView.ItemsLayout>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:BilkaColor">
+                                    <VerticalStackLayout Spacing="3">
+                                        <Border StrokeShape="RoundRectangle 8"
+                                                BackgroundColor="{Binding Swatch}"
+                                                HeightRequest="44">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectColorCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                            </Border.GestureRecognizers>
+                                            <Border.Triggers>
+                                                <DataTrigger TargetType="Border"
+                                                             Binding="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectedColor}"
+                                                             Value="{Binding .}">
+                                                    <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                                    <Setter Property="StrokeThickness" Value="3" />
+                                                </DataTrigger>
+                                            </Border.Triggers>
+                                            <Border.Stroke>
+                                                <AppThemeBinding Light="{StaticResource Gray300}" Dark="{StaticResource Gray500}" />
+                                            </Border.Stroke>
+                                        </Border>
+                                        <Label Text="{Binding Code}" FontSize="10"
+                                               TextColor="{StaticResource Gray500}"
+                                               HorizontalOptions="Center" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+                <!-- end ShowProductConfig -->
+
+                <!-- NEXT button -->
+                <Button Text="Continuă — Dimensiuni →"
+                        Command="{Binding NextCommand}"
+                        IsEnabled="{Binding CanGoNext}"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White" FontFamily="OpenSansSemibold"
+                        CornerRadius="10" HeightRequest="52"
+                        Margin="0,8,0,0" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ══════════════════════════════════════════════════════════════════
+             STEP 2 — Dimensiuni
+             ══════════════════════════════════════════════════════════════════ -->
+        <ScrollView Grid.Row="2" IsVisible="{Binding IsStep2}">
+            <VerticalStackLayout Padding="16,8,16,32" Spacing="20">
+
+                <Label Text="Dimensiuni acoperiș" FontSize="17" FontFamily="OpenSansSemibold"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+
+                <!-- Nr. ape -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Tip acoperiș" FontSize="13" TextColor="{StaticResource Gray500}" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Border Grid.Column="0" StrokeShape="RoundRectangle 10" StrokeThickness="2" Padding="10,14">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SelectNrApeCommand}" CommandParameter="1 apă" />
+                            </Border.GestureRecognizers>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding NrApe}" Value="1 apă">
+                                    <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                    <Setter Property="BackgroundColor" Value="#FFF3F3" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Border" Binding="{Binding NrApe}" Value="2 ape">
+                                    <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Border" Binding="{Binding NrApe}" Value="4 ape">
+                                    <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="2">
+                                <Label Text="🏠" FontSize="20" HorizontalOptions="Center" />
+                                <Label Text="1 apă" FontSize="12" FontFamily="OpenSansSemibold"
+                                       TextColor="{StaticResource Accent}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1" StrokeShape="RoundRectangle 10" StrokeThickness="2" Padding="10,14">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SelectNrApeCommand}" CommandParameter="2 ape" />
+                            </Border.GestureRecognizers>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding NrApe}" Value="2 ape">
+                                    <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                    <Setter Property="BackgroundColor" Value="#FFF3F3" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Border" Binding="{Binding NrApe}" Value="1 apă">
+                                    <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Border" Binding="{Binding NrApe}" Value="4 ape">
+                                    <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="2">
+                                <Label Text="🏡" FontSize="20" HorizontalOptions="Center" />
+                                <Label Text="2 ape" FontSize="12" FontFamily="OpenSansSemibold"
+                                       TextColor="{StaticResource Accent}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="2" StrokeShape="RoundRectangle 10" StrokeThickness="2" Padding="10,14">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SelectNrApeCommand}" CommandParameter="4 ape" />
+                            </Border.GestureRecognizers>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding NrApe}" Value="4 ape">
+                                    <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                    <Setter Property="BackgroundColor" Value="#FFF3F3" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Border" Binding="{Binding NrApe}" Value="1 apă">
+                                    <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Border" Binding="{Binding NrApe}" Value="2 ape">
+                                    <Setter Property="Stroke" Value="{StaticResource Gray200}" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="2">
+                                <Label Text="🏘️" FontSize="20" HorizontalOptions="Center" />
+                                <Label Text="4 ape" FontSize="12" FontFamily="OpenSansSemibold"
+                                       TextColor="{StaticResource Accent}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Inputs -->
+                <VerticalStackLayout Spacing="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Lățime streașină (m)" FontSize="13" TextColor="{StaticResource Gray500}" />
+                        <Label Text="Lățimea clădirii perpendiculară pe coamă" FontSize="11" TextColor="{StaticResource Gray400}" />
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                                StrokeShape="RoundRectangle 10" Stroke="Transparent" Padding="14,0">
+                            <Entry Text="{Binding LatimeStreasina}" Placeholder="ex: 10.5"
+                                   Keyboard="Numeric" FontSize="16" HeightRequest="50" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Lungime pantă (m)" FontSize="13" TextColor="{StaticResource Gray500}" />
+                        <Label Text="Distanța reală de la streașină la coamă" FontSize="11" TextColor="{StaticResource Gray400}" />
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                                StrokeShape="RoundRectangle 10" Stroke="Transparent" Padding="14,0">
+                            <Entry Text="{Binding LungimePanta}" Placeholder="ex: 4.5"
+                                   Keyboard="Numeric" FontSize="16" HeightRequest="50" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="6" IsVisible="{Binding ShowLength}">
+                        <Label Text="Lungime clădire (m)" FontSize="13" TextColor="{StaticResource Gray500}" />
+                        <Label Text="Lungimea paralelă cu coama (pentru 4 ape)" FontSize="11" TextColor="{StaticResource Gray400}" />
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                                StrokeShape="RoundRectangle 10" Stroke="Transparent" Padding="14,0">
+                            <Entry Text="{Binding LungimeCladire}" Placeholder="ex: 12"
+                                   Keyboard="Numeric" FontSize="16" HeightRequest="50" />
+                        </Border>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <Button Text="Calculează →"
+                        Command="{Binding NextCommand}"
+                        IsEnabled="{Binding CanGoNext}"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White" FontFamily="OpenSansSemibold"
+                        CornerRadius="10" HeightRequest="52" Margin="0,8,0,0" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ══════════════════════════════════════════════════════════════════
+             STEP 3 — Rezultat
+             ══════════════════════════════════════════════════════════════════ -->
+        <ScrollView Grid.Row="2" IsVisible="{Binding IsStep3}">
+            <VerticalStackLayout Padding="16,8,16,32" Spacing="16">
+
+                <!-- Result hero card -->
+                <Border BackgroundColor="{StaticResource Primary}"
+                        StrokeShape="RoundRectangle 16" Stroke="Transparent" Padding="20">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Rezultat calcul" FontSize="13" TextColor="#CCCCCC" />
+                        <Label FontSize="32" FontFamily="OpenSansSemibold" TextColor="White">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding TotalFoi}" />
+                                    <Span Text=" foi" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label Text="{Binding RezumatFoi}" FontSize="13" TextColor="#FFD97D" />
+                        <BoxView HeightRequest="1" BackgroundColor="#FFFFFF30" Margin="0,4" />
+                        <Grid ColumnDefinitions="*,*">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="Suprafață utilă" FontSize="11" TextColor="#CCCCCC" />
+                                <Label FontSize="15" FontFamily="OpenSansSemibold" TextColor="White">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding SuprafataUtila, StringFormat='{0:N1}'}" />
+                                            <Span Text=" mp" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Preț estimat tablă" FontSize="11" TextColor="#CCCCCC" />
+                                <Label Text="{Binding RezumatPret}" FontSize="15"
+                                       FontFamily="OpenSansSemibold" TextColor="White" />
+                                <Label Text="lei (fără montaj)" FontSize="10" TextColor="#CCCCCC" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Specificații alese -->
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 12" Stroke="Transparent" Padding="16">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Specificații selectate" FontSize="13" FontFamily="OpenSansSemibold"
+                               TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <Label Grid.Column="0" Text="Model:" FontSize="13" TextColor="{StaticResource Gray500}" />
+                            <Label Grid.Column="1" Text="{Binding SelectedModel.Name, StringFormat='Bilka {0}'}"
+                                   FontSize="13" FontFamily="OpenSansSemibold"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <Label Grid.Column="0" Text="Finisaj:" FontSize="13" TextColor="{StaticResource Gray500}" />
+                            <Label Grid.Column="1" Text="{Binding Finisaj}" FontSize="13"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <Label Grid.Column="0" Text="Grosime:" FontSize="13" TextColor="{StaticResource Gray500}" />
+                            <Label Grid.Column="1" Text="{Binding Grosime, StringFormat='{0} mm'}" FontSize="13"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,36,*" ColumnSpacing="8">
+                            <Label Grid.Column="0" Text="Culoare:" FontSize="13" TextColor="{StaticResource Gray500}" />
+                            <Border Grid.Column="1" BackgroundColor="{Binding SelectedColor.Swatch}"
+                                    StrokeShape="RoundRectangle 4" Stroke="{StaticResource Gray300}"
+                                    HeightRequest="20" WidthRequest="36" />
+                            <Label Grid.Column="2" Text="{Binding SelectedColor.Label}" FontSize="13"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                        </Grid>
+                        <Label Text="* Prețul este estimativ și nu include montaj, accesorii sau transport."
+                               FontSize="11" TextColor="{StaticResource Gray400}" Margin="0,4,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Quote form -->
+                <VerticalStackLayout Spacing="12" IsVisible="{Binding CerereaNetrimisa}">
+                    <Label Text="Solicită ofertă personalizată" FontSize="16" FontFamily="OpenSansSemibold"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                            StrokeShape="RoundRectangle 10" Stroke="Transparent" Padding="14,0">
+                        <Entry Text="{Binding NumeClient}" Placeholder="Numele dvs."
+                               FontSize="15" HeightRequest="50" />
+                    </Border>
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                            StrokeShape="RoundRectangle 10" Stroke="Transparent" Padding="14,0">
+                        <Entry Text="{Binding TelefonClient}" Placeholder="Telefon"
+                               Keyboard="Telephone" FontSize="15" HeightRequest="50" />
+                    </Border>
+                    <Button Text="Trimite cerere ofertă" Command="{Binding SubmitCommand}"
+                            BackgroundColor="{StaticResource Primary}" TextColor="White"
+                            FontFamily="OpenSansSemibold" CornerRadius="10" HeightRequest="52" />
+                </VerticalStackLayout>
+
+                <!-- Success -->
+                <Border IsVisible="{Binding CerereTrimisa}" BackgroundColor="#E8F5E9"
+                        StrokeShape="RoundRectangle 12" Stroke="Transparent" Padding="20">
+                    <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Label Text="✅" FontSize="36" HorizontalOptions="Center" />
+                        <Label Text="Cerere trimisă!" FontSize="18" FontFamily="OpenSansSemibold"
+                               TextColor="#2E7D32" HorizontalOptions="Center" />
+                        <Label Text="Vă vom contacta în cel mai scurt timp cu o ofertă personalizată."
+                               FontSize="13" TextColor="#388E3C" HorizontalTextAlignment="Center" LineHeight="1.5" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="Calculator nou" Command="{Binding ResetCommand}"
+                        BackgroundColor="Transparent" TextColor="{StaticResource Accent}"
+                        FontFamily="OpenSansSemibold" BorderColor="{StaticResource Primary}"
+                        BorderWidth="1.5" CornerRadius="10" HeightRequest="48" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

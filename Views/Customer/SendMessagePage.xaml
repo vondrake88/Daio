@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Customer"
+             x:DataType="vm:SendMessageViewModel"
+             x:Class="Daio.Views.Customer.SendMessagePage"
+             Title="Trimite Mesaj"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Trimite-ne un mesaj"
+                   FontSize="20"
+                   FontFamily="OpenSansSemibold"
+                   TextColor="{StaticResource Primary}" />
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Numele dumneavoastră *" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="4,0">
+                    <Entry Text="{Binding Name}" Placeholder="Nume și prenume" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Email *" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="4,0">
+                    <Entry Text="{Binding SenderEmail}" Placeholder="adresa@email.com" Keyboard="Email" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Subiect *" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="4,0">
+                    <Entry Text="{Binding Subject}" Placeholder="Subiectul mesajului" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Mesaj *" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="4,0">
+                    <Editor Text="{Binding Body}"
+                            Placeholder="Scrieți mesajul dumneavoastră..."
+                            HeightRequest="120"
+                            AutoSize="TextChanges" />
+                </Border>
+            </VerticalStackLayout>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource Primary}" />
+
+            <Button Text="Trimite Mesaj"
+                    Command="{Binding SendCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontFamily="OpenSansSemibold"
+                    CornerRadius="10"
+                    HeightRequest="52"
+                    Margin="0,8,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

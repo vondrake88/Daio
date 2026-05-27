@@ -1,0 +1,708 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Customer"
+             xmlns:conv="clr-namespace:Daio.Converters"
+             x:DataType="vm:RoofCalculatorViewModel"
+             x:Class="Daio.Views.Customer.RoofCalculatorPage"
+             Title="Calculator Acoperiș"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <ContentPage.Resources>
+        <conv:StringEqualConverter    x:Key="StrEq" />
+        <conv:IsNotNullConverter      x:Key="IsNotNull" />
+        <conv:BoolToOpacityConverter  x:Key="BoolToOpacity" />
+
+        <!-- Unselected card -->
+        <Style x:Key="OptionBorder" TargetType="Border">
+            <Setter Property="StrokeShape"    Value="RoundRectangle 12" />
+            <Setter Property="Padding"        Value="16,14" />
+            <Setter Property="Margin"         Value="0,4" />
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}" />
+            <Setter Property="Stroke"         Value="{StaticResource Gray300}" />
+            <Setter Property="StrokeThickness" Value="1.5" />
+        </Style>
+
+        <Style x:Key="OptionLabel" TargetType="Label">
+            <Setter Property="FontSize"   Value="15" />
+            <Setter Property="TextColor"  Value="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+
+        <Style x:Key="StepTitle" TargetType="Label">
+            <Setter Property="FontSize"     Value="18" />
+            <Setter Property="FontFamily"   Value="OpenSansSemibold" />
+            <Setter Property="TextColor"    Value="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+            <Setter Property="Margin"       Value="0,0,0,12" />
+        </Style>
+
+        <Style x:Key="NavBtn" TargetType="Button">
+            <Setter Property="HeightRequest"    Value="48" />
+            <Setter Property="CornerRadius"     Value="12" />
+            <Setter Property="FontFamily"       Value="OpenSansSemibold" />
+            <Setter Property="FontSize"         Value="15" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="0">
+
+        <!-- ── Progress bar ── -->
+        <VerticalStackLayout Grid.Row="0" Padding="16,16,16,8" Spacing="4"
+                             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+            <Label Text="{Binding StepLabel}"
+                   FontSize="12"
+                   TextColor="{StaticResource Gray500}"
+                   HorizontalTextAlignment="Center" />
+            <ProgressBar Progress="{Binding Progress}"
+                         ProgressColor="{StaticResource Primary}"
+                         HeightRequest="6" />
+        </VerticalStackLayout>
+
+        <!-- ── Step content ── -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,12,16,24" Spacing="0">
+
+                <!-- ═══ STEP 1: Număr ape ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep1}" Spacing="0">
+                    <Label Text="În câte ape este acoperișul casei?" Style="{StaticResource StepTitle}" />
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding NrApe, Converter={StaticResource StrEq}, ConverterParameter='1 apă'}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectNrApeCommand}" CommandParameter="1 apă" /></Border.GestureRecognizers>
+                        <Label Text="🏠  1 apă" Style="{StaticResource OptionLabel}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding NrApe, Converter={StaticResource StrEq}, ConverterParameter='1 apă'}" Value="True">
+                                    <Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding NrApe, Converter={StaticResource StrEq}, ConverterParameter='2 ape'}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectNrApeCommand}" CommandParameter="2 ape" /></Border.GestureRecognizers>
+                        <Label Text="🏠  2 ape" Style="{StaticResource OptionLabel}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding NrApe, Converter={StaticResource StrEq}, ConverterParameter='2 ape'}" Value="True">
+                                    <Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding NrApe, Converter={StaticResource StrEq}, ConverterParameter='3 ape'}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectNrApeCommand}" CommandParameter="3 ape" /></Border.GestureRecognizers>
+                        <Label Text="🏠  3 ape" Style="{StaticResource OptionLabel}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding NrApe, Converter={StaticResource StrEq}, ConverterParameter='3 ape'}" Value="True">
+                                    <Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding NrApe, Converter={StaticResource StrEq}, ConverterParameter='4 ape'}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectNrApeCommand}" CommandParameter="4 ape" /></Border.GestureRecognizers>
+                        <Label Text="🏠  4 ape" Style="{StaticResource OptionLabel}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding NrApe, Converter={StaticResource StrEq}, ConverterParameter='4 ape'}" Value="True">
+                                    <Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding NrApe, Converter={StaticResource StrEq}, ConverterParameter='Complex'}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectNrApeCommand}" CommandParameter="Complex" /></Border.GestureRecognizers>
+                        <Label Text="🏚️  Acoperiș complex" Style="{StaticResource OptionLabel}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding NrApe, Converter={StaticResource StrEq}, ConverterParameter='Complex'}" Value="True">
+                                    <Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 2: Model țiglă ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep2}" Spacing="8">
+                    <Label Text="Ce model de țiglă metalică preferați?" Style="{StaticResource StepTitle}" />
+
+                    <CollectionView ItemsSource="{Binding TiglaModels}" SelectionMode="None">
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" Span="2"
+                                             HorizontalItemSpacing="8" VerticalItemSpacing="8" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:BilkaModel">
+                                <Border StrokeShape="RoundRectangle 12" StrokeThickness="2"
+                                        Padding="14,14" MinimumHeightRequest="80">
+                                    <Border.BackgroundColor>
+                                        <AppThemeBinding Light="{StaticResource Gray100}" Dark="{StaticResource Gray800}" />
+                                    </Border.BackgroundColor>
+                                    <Border.Stroke>
+                                        <AppThemeBinding Light="{StaticResource Gray300}" Dark="{StaticResource Gray600}" />
+                                    </Border.Stroke>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectModelTiglaCommand}"
+                                            CommandParameter="{Binding Name}" />
+                                    </Border.GestureRecognizers>
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border"
+                                                     Binding="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ModelTigla}"
+                                                     Value="{Binding Name}">
+                                            <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                            <Setter Property="BackgroundColor" Value="#FFF3F3" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <VerticalStackLayout Spacing="3" VerticalOptions="Center">
+                                        <Label Text="{Binding Name}" FontSize="14" FontFamily="OpenSansSemibold"
+                                               TextColor="{StaticResource Accent}" />
+                                        <Label Text="{Binding Specs}" FontSize="11" TextColor="{StaticResource Gray500}" />
+                                        <Label FontSize="11" TextColor="{StaticResource Gray400}">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="de la " />
+                                                    <Span Text="{Binding BasePricePerMp, StringFormat='{0:N0}'}" FontFamily="OpenSansSemibold" />
+                                                    <Span Text=" lei/mp" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 3: Grosime ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep3}" Spacing="0">
+                    <Label Text="Ce grosime doriți pentru țigla metalică?" Style="{StaticResource StepTitle}" />
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Grosime, Converter={StaticResource StrEq}, ConverterParameter='0.4mm'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectGrosimeCommand}" CommandParameter="0.4mm" /></Border.GestureRecognizers>
+                        <Label Text="0.4 mm" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Grosime, Converter={StaticResource StrEq}, ConverterParameter='0.4mm'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Grosime, Converter={StaticResource StrEq}, ConverterParameter='0.45mm'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectGrosimeCommand}" CommandParameter="0.45mm" /></Border.GestureRecognizers>
+                        <Label Text="0.45 mm" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Grosime, Converter={StaticResource StrEq}, ConverterParameter='0.45mm'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Grosime, Converter={StaticResource StrEq}, ConverterParameter='0.5mm'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectGrosimeCommand}" CommandParameter="0.5mm" /></Border.GestureRecognizers>
+                        <Label Text="0.5 mm  ⭐ Recomandat" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Grosime, Converter={StaticResource StrEq}, ConverterParameter='0.5mm'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Grosime, Converter={StaticResource StrEq}, ConverterParameter='0.6mm'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectGrosimeCommand}" CommandParameter="0.6mm" /></Border.GestureRecognizers>
+                        <Label Text="0.6 mm  🏆 Premium" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Grosime, Converter={StaticResource StrEq}, ConverterParameter='0.6mm'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 4: Durată ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep4}" Spacing="0">
+                    <Label Text="Care este durata de rezistență dorită?" Style="{StaticResource StepTitle}" />
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Durata, Converter={StaticResource StrEq}, ConverterParameter='10 ani'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectDurataCommand}" CommandParameter="10 ani" /></Border.GestureRecognizers>
+                        <Label Text="10 ani" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Durata, Converter={StaticResource StrEq}, ConverterParameter='10 ani'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Durata, Converter={StaticResource StrEq}, ConverterParameter='20 ani'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectDurataCommand}" CommandParameter="20 ani" /></Border.GestureRecognizers>
+                        <Label Text="20 ani" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Durata, Converter={StaticResource StrEq}, ConverterParameter='20 ani'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Durata, Converter={StaticResource StrEq}, ConverterParameter='30 ani'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectDurataCommand}" CommandParameter="30 ani" /></Border.GestureRecognizers>
+                        <Label Text="30 ani" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Durata, Converter={StaticResource StrEq}, ConverterParameter='30 ani'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Durata, Converter={StaticResource StrEq}, ConverterParameter='+50 ani'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectDurataCommand}" CommandParameter="+50 ani" /></Border.GestureRecognizers>
+                        <Label Text="+50 ani  🏆 Premium" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Durata, Converter={StaticResource StrEq}, ConverterParameter='+50 ani'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 5: Textură ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep5}" Spacing="0">
+                    <Label Text="Ce textură doriți pentru finisajul țiglei?" Style="{StaticResource StepTitle}" />
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Textura, Converter={StaticResource StrEq}, ConverterParameter='Lucios'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectTexturaCommand}" CommandParameter="Lucios" /></Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="✨  Lucios" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Textura, Converter={StaticResource StrEq}, ConverterParameter='Lucios'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                            <Label Text="Garanție 10 ani" FontSize="12" TextColor="{StaticResource Gray500}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Textura, Converter={StaticResource StrEq}, ConverterParameter='Mat'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectTexturaCommand}" CommandParameter="Mat" /></Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="🔲  Mat" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Textura, Converter={StaticResource StrEq}, ConverterParameter='Mat'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                            <Label Text="Garanție 15 ani" FontSize="12" TextColor="{StaticResource Gray500}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Textura, Converter={StaticResource StrEq}, ConverterParameter='Grande Mat'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectTexturaCommand}" CommandParameter="Grande Mat" /></Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="🌑  Grande Mat  ⭐" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Textura, Converter={StaticResource StrEq}, ConverterParameter='Grande Mat'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                            <Label Text="Garanție 30 ani · Disponibil doar 0.5mm" FontSize="12" TextColor="{StaticResource Gray500}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource OptionBorder}"
+                            Opacity="{Binding WoodDisponibil, Converter={StaticResource BoolToOpacity}}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Textura, Converter={StaticResource StrEq}, ConverterParameter='Wood'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectTexturaCommand}" CommandParameter="Wood" /></Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="🪵  Wood  🌿" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Textura, Converter={StaticResource StrEq}, ConverterParameter='Wood'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                            <Label Text="Garanție 25 ani · Disponibil doar 0.5mm · Aspect furnir natural" FontSize="12" TextColor="{StaticResource Gray500}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Textura, Converter={StaticResource StrEq}, ConverterParameter='Magnelis'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectTexturaCommand}" CommandParameter="Magnelis" /></Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="🔩  Magnelis  🛡️" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Textura, Converter={StaticResource StrEq}, ConverterParameter='Magnelis'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                            <Label Text="Acoperire zinc-magneziu · Rezistență sporită la coroziune" FontSize="12" TextColor="{StaticResource Gray500}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 6: Culoare (dynamic) ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep6}" Spacing="12">
+                    <Label Text="Ce culoare doriți pentru acoperiș?" Style="{StaticResource StepTitle}" />
+
+                    <!-- Selected color preview -->
+                    <Border IsVisible="{Binding SelectedRoofColor, Converter={StaticResource IsNotNull}}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}"
+                            StrokeShape="RoundRectangle 10" Stroke="Transparent" Padding="14,10">
+                        <Grid ColumnDefinitions="36,*">
+                            <Border Grid.Column="0"
+                                    BackgroundColor="{Binding SelectedRoofColor.Swatch}"
+                                    StrokeShape="RoundRectangle 6"
+                                    Stroke="{StaticResource Gray300}"
+                                    WidthRequest="36" HeightRequest="28" />
+                            <Label Grid.Column="1"
+                                   Text="{Binding SelectedRoofColor.Label}"
+                                   FontSize="13" FontFamily="OpenSansSemibold"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}"
+                                   VerticalOptions="Center" Margin="10,0,0,0" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Dynamic color swatches -->
+                    <CollectionView ItemsSource="{Binding RoofColors}" SelectionMode="None">
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" Span="4"
+                                             HorizontalItemSpacing="6" VerticalItemSpacing="10" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:BilkaColor">
+                                <VerticalStackLayout Spacing="3">
+                                    <Border StrokeShape="RoundRectangle 8"
+                                            BackgroundColor="{Binding Swatch}"
+                                            HeightRequest="44">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectCuloareCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border"
+                                                         Binding="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectedRoofColor}"
+                                                         Value="{Binding .}">
+                                                <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                                <Setter Property="StrokeThickness" Value="3" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Border.Stroke>
+                                            <AppThemeBinding Light="{StaticResource Gray300}" Dark="{StaticResource Gray500}" />
+                                        </Border.Stroke>
+                                    </Border>
+                                    <Label Text="{Binding Code}" FontSize="10"
+                                           TextColor="{StaticResource Gray500}"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 7: Accesorii ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep7}" Spacing="0">
+                    <Label Text="Doriți oferta să includă accesoriile necesare?" Style="{StaticResource StepTitle}" />
+                    <Label Text="Sort streașină, dolie, frontoane" FontSize="13" TextColor="{StaticResource Gray500}" Margin="0,-8,0,12" />
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Accesorii, Converter={StaticResource StrEq}, ConverterParameter='Da'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectAccesoriiCommand}" CommandParameter="Da" /></Border.GestureRecognizers>
+                        <Label Text="✅  Da, doresc și accesoriile" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Accesorii, Converter={StaticResource StrEq}, ConverterParameter='Da'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Accesorii, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectAccesoriiCommand}" CommandParameter="Nu" /></Border.GestureRecognizers>
+                        <Label Text="❌  Nu doresc accesorii" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Accesorii, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 8: Folie anticondens ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep8}" Spacing="0">
+                    <Label Text="Doriți folie anticondens pentru acoperiș?" Style="{StaticResource StepTitle}" />
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Folie, Converter={StaticResource StrEq}, ConverterParameter='Da'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectFolieCommand}" CommandParameter="Da" /></Border.GestureRecognizers>
+                        <Label Text="✅  Da" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Folie, Converter={StaticResource StrEq}, ConverterParameter='Da'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Folie, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectFolieCommand}" CommandParameter="Nu" /></Border.GestureRecognizers>
+                        <Label Text="❌  Nu" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Folie, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 9: Coșuri de fum ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep9}" Spacing="16">
+                    <Label Text="Câte coșuri de fum are acoperișul?" Style="{StaticResource StepTitle}" />
+                    <Border StrokeShape="RoundRectangle 16" BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}" Padding="24,20">
+                        <HorizontalStackLayout Spacing="24" HorizontalOptions="Center">
+                            <Button Text="−" Command="{Binding DecreaseCosCommand}"
+                                    BackgroundColor="{StaticResource Primary}" TextColor="White"
+                                    WidthRequest="52" HeightRequest="52" CornerRadius="26" FontSize="22" />
+                            <Label Text="{Binding CosuriFum}" FontSize="40" FontFamily="OpenSansSemibold"
+                                   TextColor="{StaticResource Accent}" VerticalOptions="Center" MinimumWidthRequest="40"
+                                   HorizontalTextAlignment="Center" />
+                            <Button Text="+" Command="{Binding IncreaseCosCommand}"
+                                    BackgroundColor="{StaticResource Primary}" TextColor="White"
+                                    WidthRequest="52" HeightRequest="52" CornerRadius="26" FontSize="22" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    <Label Text="Apăsați + sau − pentru a selecta numărul de coșuri (0-5)"
+                           FontSize="13" TextColor="{StaticResource Gray500}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 10: Jgheaburi ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep10}" Spacing="0">
+                    <Label Text="Doriți să includem sistemul de jgheaburi?" Style="{StaticResource StepTitle}" />
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Jgheaburi, Converter={StaticResource StrEq}, ConverterParameter='Da 125mm'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectJgheaburiCommand}" CommandParameter="Da 125mm" /></Border.GestureRecognizers>
+                        <Label Text="✅  Da, diametrul 125mm" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Jgheaburi, Converter={StaticResource StrEq}, ConverterParameter='Da 125mm'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Jgheaburi, Converter={StaticResource StrEq}, ConverterParameter='Da 150mm'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectJgheaburiCommand}" CommandParameter="Da 150mm" /></Border.GestureRecognizers>
+                        <Label Text="✅  Da, diametrul 150mm" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Jgheaburi, Converter={StaticResource StrEq}, ConverterParameter='Da 150mm'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Jgheaburi, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectJgheaburiCommand}" CommandParameter="Nu" /></Border.GestureRecognizers>
+                        <Label Text="❌  Nu" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Jgheaburi, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 11: Burlane ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep11}" Spacing="0">
+                    <Label Text="Oferta să cuprindă și burlanele?" Style="{StaticResource StepTitle}" />
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Burlane, Converter={StaticResource StrEq}, ConverterParameter='Da'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectBurlaneCommand}" CommandParameter="Da" /></Border.GestureRecognizers>
+                        <Label Text="✅  Da" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Burlane, Converter={StaticResource StrEq}, ConverterParameter='Da'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Burlane, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectBurlaneCommand}" CommandParameter="Nu" /></Border.GestureRecognizers>
+                        <Label Text="❌  Nu" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Burlane, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 12: Suprafată ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep12}" Spacing="12">
+                    <Label Text="Știți suprafața aproximativă a acoperișului?" Style="{StaticResource StepTitle}" />
+
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding StieSuprafata, Converter={StaticResource StrEq}, ConverterParameter='Da'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectStieSuprafataCmd}" CommandParameter="Da" /></Border.GestureRecognizers>
+                        <Label Text="✅  Da, știu suprafața" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding StieSuprafata, Converter={StaticResource StrEq}, ConverterParameter='Da'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding StieSuprafata, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectStieSuprafataCmd}" CommandParameter="Nu" /></Border.GestureRecognizers>
+                        <Label Text="❓  Nu, introduc dimensiunile casei" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding StieSuprafata, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+
+                    <!-- Suprafată directă -->
+                    <VerticalStackLayout IsVisible="{Binding ShowSuprafataInput}" Spacing="8">
+                        <Label Text="Suprafața acoperișului (m²)" FontSize="14" TextColor="{StaticResource Gray600}" />
+                        <Border StrokeShape="RoundRectangle 10" Stroke="{StaticResource Primary}" StrokeThickness="1.5" Padding="12,4">
+                            <Entry Text="{Binding Suprafata}" Keyboard="Numeric" Placeholder="ex: 120" PlaceholderColor="{StaticResource Gray400}" FontSize="16" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Dimensiuni casă -->
+                    <VerticalStackLayout IsVisible="{Binding ShowDimensiuniInput}" Spacing="8">
+                        <Label Text="Introduceți dimensiunile casei la sol" FontSize="14" TextColor="{StaticResource Gray600}" />
+                        <Grid ColumnDefinitions="*,16,*">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="Lungime (m)" FontSize="13" TextColor="{StaticResource Gray500}" />
+                                <Border StrokeShape="RoundRectangle 10" Stroke="{StaticResource Primary}" StrokeThickness="1.5" Padding="12,4">
+                                    <Entry Text="{Binding LungimeCasa}" Keyboard="Numeric" Placeholder="ex: 12" PlaceholderColor="{StaticResource Gray400}" FontSize="16" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="×" FontSize="24" TextColor="{StaticResource Gray500}" VerticalOptions="End" Margin="0,0,0,8" HorizontalTextAlignment="Center" />
+                            <VerticalStackLayout Grid.Column="2" Spacing="4">
+                                <Label Text="Lățime (m)" FontSize="13" TextColor="{StaticResource Gray500}" />
+                                <Border StrokeShape="RoundRectangle 10" Stroke="{StaticResource Primary}" StrokeThickness="1.5" Padding="12,4">
+                                    <Entry Text="{Binding LatimeCasa}" Keyboard="Numeric" Placeholder="ex: 10" PlaceholderColor="{StaticResource Gray400}" FontSize="16" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 13: Pazie metalică ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep13}" Spacing="0">
+                    <Label Text="Doriți să adăugăm pazie metalică?" Style="{StaticResource StepTitle}" />
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Pazie, Converter={StaticResource StrEq}, ConverterParameter='Da'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectPazieCommand}" CommandParameter="Da" /></Border.GestureRecognizers>
+                        <Label Text="✅  Da" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Pazie, Converter={StaticResource StrEq}, ConverterParameter='Da'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Pazie, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectPazieCommand}" CommandParameter="Nu" /></Border.GestureRecognizers>
+                        <Label Text="❌  Nu" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Pazie, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 14: Ferestre/luminator ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep14}" Spacing="0">
+                    <Label Text="Doriți ferestre de mansardă sau luminator?" Style="{StaticResource StepTitle}" />
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Ferestre, Converter={StaticResource StrEq}, ConverterParameter='Da, ferestre de mansardă'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectFerestreCommand}" CommandParameter="Da, ferestre de mansardă" /></Border.GestureRecognizers>
+                        <Label Text="🪟  Da, ferestre de mansardă" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Ferestre, Converter={StaticResource StrEq}, ConverterParameter='Da, ferestre de mansardă'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Ferestre, Converter={StaticResource StrEq}, ConverterParameter='Da, luminator'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectFerestreCommand}" CommandParameter="Da, luminator" /></Border.GestureRecognizers>
+                        <Label Text="🏡  Da, luminator" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Ferestre, Converter={StaticResource StrEq}, ConverterParameter='Da, luminator'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Ferestre, Converter={StaticResource StrEq}, ConverterParameter='Ambele'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectFerestreCommand}" CommandParameter="Ambele" /></Border.GestureRecognizers>
+                        <Label Text="✅  Ambele" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Ferestre, Converter={StaticResource StrEq}, ConverterParameter='Ambele'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Ferestre, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectFerestreCommand}" CommandParameter="Nu" /></Border.GestureRecognizers>
+                        <Label Text="❌  Nu" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Ferestre, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 15: Consultant ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep15}" Spacing="0">
+                    <Label Text="Aveți nevoie să trimitem un consultant la domiciliu?" Style="{StaticResource StepTitle}" />
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Consultant, Converter={StaticResource StrEq}, ConverterParameter='Da'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectConsultantCommand}" CommandParameter="Da" /></Border.GestureRecognizers>
+                        <Label Text="✅  Da, doresc consultant la domiciliu" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Consultant, Converter={StaticResource StrEq}, ConverterParameter='Da'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding Consultant, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectConsultantCommand}" CommandParameter="Nu" /></Border.GestureRecognizers>
+                        <Label Text="❌  Nu, mulțumesc" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Consultant, Converter={StaticResource StrEq}, ConverterParameter='Nu'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 16: Termen livrare ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep16}" Spacing="0">
+                    <Label Text="Când doriți livrarea materialelor?" Style="{StaticResource StepTitle}" />
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding TermenLivrare, Converter={StaticResource StrEq}, ConverterParameter='0-7 zile'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectTermenCommand}" CommandParameter="0-7 zile" /></Border.GestureRecognizers>
+                        <Label Text="⚡  0 – 7 zile" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding TermenLivrare, Converter={StaticResource StrEq}, ConverterParameter='0-7 zile'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding TermenLivrare, Converter={StaticResource StrEq}, ConverterParameter='1-2 săptămâni'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectTermenCommand}" CommandParameter="1-2 săptămâni" /></Border.GestureRecognizers>
+                        <Label Text="📅  1 – 2 săptămâni" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding TermenLivrare, Converter={StaticResource StrEq}, ConverterParameter='1-2 săptămâni'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding TermenLivrare, Converter={StaticResource StrEq}, ConverterParameter='2-4 săptămâni'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectTermenCommand}" CommandParameter="2-4 săptămâni" /></Border.GestureRecognizers>
+                        <Label Text="🗓️  2 – 4 săptămâni" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding TermenLivrare, Converter={StaticResource StrEq}, ConverterParameter='2-4 săptămâni'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                    <Border Style="{StaticResource OptionBorder}">
+                        <Border.Triggers><DataTrigger TargetType="Border" Binding="{Binding TermenLivrare, Converter={StaticResource StrEq}, ConverterParameter='Mai mult'}" Value="True"><Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="Stroke" Value="{StaticResource Primary}" /></DataTrigger></Border.Triggers>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SelectTermenCommand}" CommandParameter="Mai mult" /></Border.GestureRecognizers>
+                        <Label Text="⏳  Mai mult de 4 săptămâni" Style="{StaticResource OptionLabel}"><Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding TermenLivrare, Converter={StaticResource StrEq}, ConverterParameter='Mai mult'}" Value="True"><Setter Property="TextColor" Value="White" /><Setter Property="FontFamily" Value="OpenSansSemibold" /></DataTrigger></Label.Triggers></Label>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 17: Județ ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep17}" Spacing="12">
+                    <Label Text="Unde se află construcția?" Style="{StaticResource StepTitle}" />
+                    <Label Text="Selectați județul" FontSize="14" TextColor="{StaticResource Gray600}" />
+                    <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource Primary}" StrokeThickness="1.5" Padding="8,4"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}">
+                        <Picker ItemsSource="{Binding Judete}"
+                                SelectedItem="{Binding Judet}"
+                                Title="Alege județul..."
+                                TitleColor="{StaticResource Gray500}"
+                                TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}"
+                                FontSize="16" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 18: Nume ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep18}" Spacing="12">
+                    <Label Text="Cum vă numiți?" Style="{StaticResource StepTitle}" />
+                    <Label Text="Vă rugăm să ne spuneți numele pentru a personaliza oferta" FontSize="13" TextColor="{StaticResource Gray500}" Margin="0,-8,0,4" />
+                    <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource Primary}" StrokeThickness="1.5" Padding="12,4"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}">
+                        <Entry Text="{Binding NumeClient}" Placeholder="Nume și prenume" PlaceholderColor="{StaticResource Gray400}"
+                               FontSize="16" TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ STEP 19: Telefon ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsStep19}" Spacing="12">
+                    <Label Text="Numărul dvs. de telefon" Style="{StaticResource StepTitle}" />
+                    <Label Text="Vă vom contacta cu oferta personalizată" FontSize="13" TextColor="{StaticResource Gray500}" Margin="0,-8,0,4" />
+                    <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource Primary}" StrokeThickness="1.5" Padding="12,4"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}">
+                        <Entry Text="{Binding TelefonClient}" Placeholder="ex: 0722 123 456" Keyboard="Telephone"
+                               PlaceholderColor="{StaticResource Gray400}"
+                               FontSize="16" TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ═══ RESULT ═══ -->
+                <VerticalStackLayout IsVisible="{Binding IsResultStep}" Spacing="16">
+                    <!-- Price card -->
+                    <Border StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource Primary}" Padding="20,24">
+                        <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <Label Text="💰 Preț estimat" FontSize="14" TextColor="#FFD97D" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding PretEstimat}" FontSize="26" FontFamily="OpenSansSemibold"
+                                   TextColor="White" HorizontalTextAlignment="Center" />
+                            <Label Text="*Prețul final poate varia în funcție de specificații tehnice" FontSize="11"
+                                   TextColor="#FFD97D" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Summary -->
+                    <Border StrokeShape="RoundRectangle 14"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}"
+                            Padding="16">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="📋 Rezumatul selecțiilor" FontSize="14" FontFamily="OpenSansSemibold"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+                            <BoxView HeightRequest="1" BackgroundColor="{StaticResource Gray300}" Margin="0,4" />
+                            <Label Text="{Binding Rezumat}" FontSize="13"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray700}, Dark={StaticResource Gray300}}"
+                                   LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Submit -->
+                    <VerticalStackLayout Spacing="12" IsVisible="{Binding OfertaNeTrimisa}">
+                        <Button Text="📨  Trimite cererea de ofertă"
+                                Command="{Binding SubmitCommand}"
+                                IsEnabled="{Binding IsNotBusy}"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White"
+                                Style="{StaticResource NavBtn}"
+                                HeightRequest="54" />
+                        <Label Text="Oferta va fi prelucrată de echipa noastră și vă vom contacta la numărul furnizat."
+                               FontSize="12" TextColor="{StaticResource Gray500}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                    <!-- Trimis cu succes -->
+                    <Border IsVisible="{Binding OfertaTrimisa}" StrokeShape="RoundRectangle 14" BackgroundColor="#E8F5E9" Padding="20">
+                        <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <Label Text="✅" FontSize="40" HorizontalTextAlignment="Center" />
+                            <Label Text="Cerere trimisă cu succes!" FontSize="17" FontFamily="OpenSansSemibold"
+                                   TextColor="#2E7D32" HorizontalTextAlignment="Center" />
+                            <Label Text="Vă vom contacta în cel mai scurt timp." FontSize="13"
+                                   TextColor="#388E3C" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Button Text="🔄  Calculator nou"
+                            Command="{Binding NewCalculationCommand}"
+                            BackgroundColor="Transparent"
+                            TextColor="{StaticResource Accent}"
+                            BorderColor="{StaticResource Primary}"
+                            BorderWidth="1.5"
+                            Style="{StaticResource NavBtn}" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ── Navigation buttons ── -->
+        <Grid Grid.Row="2" Padding="16,12,16,16" ColumnDefinitions="Auto,*,Auto"
+              BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+            <BoxView Grid.ColumnSpan="3" HeightRequest="1" BackgroundColor="{StaticResource Gray200}"
+                     VerticalOptions="Start" Margin="-16,-12,-16,0" />
+
+            <Button Grid.Column="0"
+                    Text="← Înapoi"
+                    Command="{Binding BackCommand}"
+                    IsVisible="{Binding ShowBackButton}"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource Accent}"
+                    BorderColor="{StaticResource Primary}"
+                    BorderWidth="1.5"
+                    Style="{StaticResource NavBtn}"
+                    WidthRequest="120" />
+
+            <Button Grid.Column="2"
+                    Text="Următor →"
+                    Command="{Binding NextCommand}"
+                    IsVisible="{Binding IsNotResultStep}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    Style="{StaticResource NavBtn}"
+                    WidthRequest="130" />
+        </Grid>
+    </Grid>
+</ContentPage>

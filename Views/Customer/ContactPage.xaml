@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Customer"
+             x:DataType="vm:ContactViewModel"
+             x:Class="Daio.Views.Customer.ContactPage"
+             Title="Contact"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Header -->
+            <Label Text="Contactați-ne"
+                   FontSize="24"
+                   FontFamily="OpenSansSemibold"
+                   TextColor="{StaticResource Primary}" />
+
+            <!-- Address Card -->
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent"
+                    Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Adresă"
+                           FontSize="13"
+                           TextColor="{StaticResource Gray500}"
+                           FontFamily="OpenSansSemibold" />
+                    <Label Text="{Binding CompanyAddress}"
+                           FontSize="15"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Phone Card -->
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent"
+                    Padding="16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label Text="Telefon"
+                               FontSize="13"
+                               TextColor="{StaticResource Gray500}"
+                               FontFamily="OpenSansSemibold" />
+                        <Label Text="{Binding Phone}"
+                               FontSize="15"
+                               TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1"
+                            Text="Sună"
+                            Command="{Binding CallCommand}"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Padding="12,6" />
+                </Grid>
+            </Border>
+
+            <!-- Email Card -->
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent"
+                    Padding="16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label Text="Email"
+                               FontSize="13"
+                               TextColor="{StaticResource Gray500}"
+                               FontFamily="OpenSansSemibold" />
+                        <Label Text="{Binding ContactEmail}"
+                               FontSize="15"
+                               TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1"
+                            Text="Email"
+                            Command="{Binding EmailCommand}"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Padding="12,6" />
+                </Grid>
+            </Border>
+
+            <!-- Hours Card -->
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent"
+                    Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Program de lucru"
+                           FontSize="13"
+                           TextColor="{StaticResource Gray500}"
+                           FontFamily="OpenSansSemibold" />
+                    <Label Text="{Binding WorkingHours}"
+                           FontSize="14"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
+                           LineHeight="1.6" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Trimite Mesaj"
+                    Command="{Binding SendMessageCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontFamily="OpenSansSemibold"
+                    CornerRadius="10"
+                    HeightRequest="52"
+                    Margin="0,8,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

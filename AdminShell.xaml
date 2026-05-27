@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:admin="clr-namespace:Daio.Views.Admin"
+       xmlns:customer="clr-namespace:Daio.Views.Customer"
+       x:Class="Daio.AdminShell"
+       Shell.TitleColor="#D4A017"
+       Shell.BackgroundColor="#0D0000"
+       Shell.ForegroundColor="#D4A017"
+       Shell.FlyoutBackgroundColor="#0D0000"
+       FlyoutBehavior="Flyout"
+       FlyoutWidth="285">
+
+    <!-- Custom flyout replaces the auto-generated item list -->
+    <Shell.FlyoutContent>
+        <ScrollView BackgroundColor="#0D0000" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Spacing="0" Padding="0,0,0,24">
+
+                <!-- ── Header ── -->
+                <Grid BackgroundColor="#0D0000" Padding="20,48,20,18">
+                    <Grid.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#2A0000" Offset="0" />
+                            <GradientStop Color="#0D0000" Offset="1" />
+                        </LinearGradientBrush>
+                    </Grid.Background>
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="DAIO"
+                               FontSize="32"
+                               FontFamily="OpenSansSemibold"
+                               TextColor="White"
+                               CharacterSpacing="4" />
+                        <Label Text="PANOU ADMIN"
+                               FontSize="11"
+                               TextColor="#D4A017"
+                               CharacterSpacing="3.5" />
+                        <BoxView HeightRequest="1.5"
+                                 Margin="0,12,0,0"
+                                 CornerRadius="1">
+                            <BoxView.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#D4A017" Offset="0" />
+                                    <GradientStop Color="Transparent" Offset="1" />
+                                </LinearGradientBrush>
+                            </BoxView.Background>
+                        </BoxView>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- ── OPERAȚIUNI ── -->
+                <Label Text="OPERAȚIUNI"
+                       FontSize="10"
+                       TextColor="#664400"
+                       CharacterSpacing="2.5"
+                       FontFamily="OpenSansSemibold"
+                       Margin="20,14,0,6" />
+
+                <!-- Acasă (catalog / pagina normală) -->
+                <Border x:Name="ItemHome"
+                        BackgroundColor="#1F0202"
+                        StrokeShape="RoundRectangle 10"
+                        Stroke="Transparent"
+                        Margin="12,3,12,3"
+                        HeightRequest="54">
+                    <Grid ColumnDefinitions="4,52,*">
+                        <BoxView Grid.Column="0" BackgroundColor="#8B0000" CornerRadius="10,0,0,10" />
+                        <Label Grid.Column="1" Text="🏠" FontSize="22"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="Acasă"
+                               TextColor="#D4A017" FontSize="15"
+                               FontFamily="OpenSansSemibold"
+                               VerticalOptions="Center" />
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHomeTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- Panou Control (dashboard cu statistici) -->
+                <Border x:Name="ItemDashboard"
+                        BackgroundColor="#0F0A1A"
+                        StrokeShape="RoundRectangle 10"
+                        Stroke="Transparent"
+                        Margin="12,3,12,3"
+                        HeightRequest="54">
+                    <Grid ColumnDefinitions="4,52,*">
+                        <BoxView Grid.Column="0" BackgroundColor="#4A148C" CornerRadius="10,0,0,10" />
+                        <Label Grid.Column="1" Text="📊" FontSize="22"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="Panou Control"
+                               TextColor="#D4A017" FontSize="15"
+                               FontFamily="OpenSansSemibold"
+                               VerticalOptions="Center" />
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDashboardTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- Mesaje -->
+                <Border x:Name="ItemMessages"
+                        BackgroundColor="#12051E"
+                        StrokeShape="RoundRectangle 10"
+                        Stroke="Transparent"
+                        Margin="12,3,12,3"
+                        HeightRequest="54">
+                    <Grid ColumnDefinitions="4,52,*,Auto">
+                        <BoxView Grid.Column="0" BackgroundColor="#7B2D8B" CornerRadius="10,0,0,10" />
+                        <Label Grid.Column="1" Text="💬" FontSize="22"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="Mesaje"
+                               TextColor="#D4A017" FontSize="15"
+                               FontFamily="OpenSansSemibold"
+                               VerticalOptions="Center" />
+                        <Border x:Name="BadgeMessages"
+                                Grid.Column="3"
+                                BackgroundColor="{StaticResource Primary}"
+                                StrokeShape="RoundRectangle 10"
+                                Stroke="Transparent"
+                                Padding="7,2"
+                                Margin="0,0,10,0"
+                                IsVisible="False"
+                                VerticalOptions="Center">
+                            <Label x:Name="BadgeMessagesLabel"
+                                   Text="0"
+                                   TextColor="White"
+                                   FontSize="11"
+                                   FontFamily="OpenSansSemibold" />
+                        </Border>
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnMessagesTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- Cereri Ofertă -->
+                <Border x:Name="ItemQuotes"
+                        BackgroundColor="#03101E"
+                        StrokeShape="RoundRectangle 10"
+                        Stroke="Transparent"
+                        Margin="12,3,12,3"
+                        HeightRequest="54">
+                    <Grid ColumnDefinitions="4,52,*,Auto">
+                        <BoxView Grid.Column="0" BackgroundColor="#1565C0" CornerRadius="10,0,0,10" />
+                        <Label Grid.Column="1" Text="📋" FontSize="22"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="Cereri Ofertă"
+                               TextColor="#D4A017" FontSize="15"
+                               FontFamily="OpenSansSemibold"
+                               VerticalOptions="Center" />
+                        <Border x:Name="BadgeQuotes"
+                                Grid.Column="3"
+                                BackgroundColor="#1565C0"
+                                StrokeShape="RoundRectangle 10"
+                                Stroke="Transparent"
+                                Padding="7,2"
+                                Margin="0,0,10,0"
+                                IsVisible="False"
+                                VerticalOptions="Center">
+                            <Label x:Name="BadgeQuotesLabel"
+                                   Text="0"
+                                   TextColor="White"
+                                   FontSize="11"
+                                   FontFamily="OpenSansSemibold" />
+                        </Border>
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnQuotesTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- ── CONȚINUT ── -->
+                <Label Text="CONȚINUT"
+                       FontSize="10"
+                       TextColor="#664400"
+                       CharacterSpacing="2.5"
+                       FontFamily="OpenSansSemibold"
+                       Margin="20,18,0,6" />
+
+                <!-- Catalog -->
+                <Border x:Name="ItemCatalog"
+                        BackgroundColor="#031508"
+                        StrokeShape="RoundRectangle 10"
+                        Stroke="Transparent"
+                        Margin="12,3,12,3"
+                        HeightRequest="54">
+                    <Grid ColumnDefinitions="4,52,*">
+                        <BoxView Grid.Column="0" BackgroundColor="#2E7D32" CornerRadius="10,0,0,10" />
+                        <Label Grid.Column="1" Text="📦" FontSize="22"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="Catalog"
+                               TextColor="#D4A017" FontSize="15"
+                               FontFamily="OpenSansSemibold"
+                               VerticalOptions="Center" />
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCatalogTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- Galerie -->
+                <Border x:Name="ItemGallery"
+                        BackgroundColor="#1A1200"
+                        StrokeShape="RoundRectangle 10"
+                        Stroke="Transparent"
+                        Margin="12,3,12,3"
+                        HeightRequest="54">
+                    <Grid ColumnDefinitions="4,52,*">
+                        <BoxView Grid.Column="0" BackgroundColor="#F57F17" CornerRadius="10,0,0,10" />
+                        <Label Grid.Column="1" Text="🖼️" FontSize="22"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="Galerie"
+                               TextColor="#D4A017" FontSize="15"
+                               FontFamily="OpenSansSemibold"
+                               VerticalOptions="Center" />
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnGalleryTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- Promoții -->
+                <Border x:Name="ItemPromos"
+                        BackgroundColor="#1A0700"
+                        StrokeShape="RoundRectangle 10"
+                        Stroke="Transparent"
+                        Margin="12,3,12,3"
+                        HeightRequest="54">
+                    <Grid ColumnDefinitions="4,52,*">
+                        <BoxView Grid.Column="0" BackgroundColor="#E65100" CornerRadius="10,0,0,10" />
+                        <Label Grid.Column="1" Text="🏷️" FontSize="22"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="Promoții"
+                               TextColor="#D4A017" FontSize="15"
+                               FontFamily="OpenSansSemibold"
+                               VerticalOptions="Center" />
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnPromosTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- ── MANAGEMENT ── -->
+                <Label Text="MANAGEMENT"
+                       FontSize="10"
+                       TextColor="#664400"
+                       CharacterSpacing="2.5"
+                       FontFamily="OpenSansSemibold"
+                       Margin="20,18,0,6" />
+
+                <!-- Clienți -->
+                <Border x:Name="ItemCustomers"
+                        BackgroundColor="#030F1E"
+                        StrokeShape="RoundRectangle 10"
+                        Stroke="Transparent"
+                        Margin="12,3,12,3"
+                        HeightRequest="54">
+                    <Grid ColumnDefinitions="4,52,*">
+                        <BoxView Grid.Column="0" BackgroundColor="#0277BD" CornerRadius="10,0,0,10" />
+                        <Label Grid.Column="1" Text="👥" FontSize="22"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="Clienți"
+                               TextColor="#D4A017" FontSize="15"
+                               FontFamily="OpenSansSemibold"
+                               VerticalOptions="Center" />
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCustomersTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- Personal -->
+                <Border x:Name="ItemStaff"
+                        BackgroundColor="#100618"
+                        StrokeShape="RoundRectangle 10"
+                        Stroke="Transparent"
+                        Margin="12,3,12,3"
+                        HeightRequest="54">
+                    <Grid ColumnDefinitions="4,52,*">
+                        <BoxView Grid.Column="0" BackgroundColor="#6A1B9A" CornerRadius="10,0,0,10" />
+                        <Label Grid.Column="1" Text="👤" FontSize="22"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="Personal"
+                               TextColor="#D4A017" FontSize="15"
+                               FontFamily="OpenSansSemibold"
+                               VerticalOptions="Center" />
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnStaffTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- ── SISTEM ── -->
+                <Label Text="SISTEM"
+                       FontSize="10"
+                       TextColor="#664400"
+                       CharacterSpacing="2.5"
+                       FontFamily="OpenSansSemibold"
+                       Margin="20,18,0,6" />
+
+                <!-- Setări Aplicație -->
+                <Border x:Name="ItemSettings"
+                        BackgroundColor="#0A0E10"
+                        StrokeShape="RoundRectangle 10"
+                        Stroke="Transparent"
+                        Margin="12,3,12,3"
+                        HeightRequest="54">
+                    <Grid ColumnDefinitions="4,52,*">
+                        <BoxView Grid.Column="0" BackgroundColor="#546E7A" CornerRadius="10,0,0,10" />
+                        <Label Grid.Column="1" Text="⚙️" FontSize="22"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="Setări Aplicație"
+                               TextColor="#D4A017" FontSize="15"
+                               FontFamily="OpenSansSemibold"
+                               VerticalOptions="Center" />
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSettingsTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- ── Footer ── -->
+                <BoxView HeightRequest="1" BackgroundColor="#1A0000" Margin="20,24,20,16" />
+                <Label Text="© 2025 Daio Construct SRL"
+                       FontSize="11"
+                       TextColor="#3A2000"
+                       HorizontalTextAlignment="Center" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Shell.FlyoutContent>
+
+    <!-- FlyoutItems remain for Shell routing — not displayed (overridden by FlyoutContent above) -->
+    <FlyoutItem Title="Acasă">
+        <ShellContent Route="adminhome" ContentTemplate="{DataTemplate customer:HomePage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Panou Control">
+        <ShellContent Route="dashboard" ContentTemplate="{DataTemplate admin:DashboardPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Mesaje">
+        <ShellContent Route="messages" ContentTemplate="{DataTemplate admin:MessagesPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Cereri Ofertă">
+        <ShellContent Route="quotes" ContentTemplate="{DataTemplate admin:QuoteRequestsPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Catalog">
+        <ShellContent Route="catalog" ContentTemplate="{DataTemplate admin:CatalogPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Galerie">
+        <ShellContent Route="gallerymgmt" ContentTemplate="{DataTemplate admin:GalleryManagementPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Promoții">
+        <ShellContent Route="promosmgmt" ContentTemplate="{DataTemplate admin:PromotionsManagementPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Clienți">
+        <ShellContent Route="customers" ContentTemplate="{DataTemplate admin:CustomerListPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Personal">
+        <ShellContent Route="staff" ContentTemplate="{DataTemplate admin:StaffAccountsPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Setări Aplicație">
+        <ShellContent Route="appsettings" ContentTemplate="{DataTemplate admin:AppSettingsPage}" />
+    </FlyoutItem>
+
+</Shell>

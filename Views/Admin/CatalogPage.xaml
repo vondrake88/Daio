@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Daio.Models"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Admin"
+             x:DataType="vm:CatalogViewModel"
+             x:Class="Daio.Views.Admin.CatalogPage"
+             Title="Catalog Produse"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <SearchBar Grid.Row="0"
+                   Placeholder="Caută produse..."
+                   Text="{Binding SearchText}"
+                   Margin="12,8" />
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Products}"
+                        SelectionMode="None"
+                        Margin="12,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Product">
+                    <SwipeView Margin="0,0,0,8">
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Editează"
+                                           BackgroundColor="{StaticResource Primary}"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditProductCommand}"
+                                           CommandParameter="{Binding .}" />
+                                <SwipeItem Text="Șterge"
+                                           BackgroundColor="Red"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteProductCommand}"
+                                           CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                                StrokeShape="RoundRectangle 12"
+                                Stroke="Transparent"
+                                Padding="16">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="14"
+                                           FontFamily="OpenSansSemibold"
+                                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                                    <Label FontSize="13" TextColor="{StaticResource Primary}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding Price, StringFormat='{0:N2}'}" />
+                                                <Span Text=" RON/" />
+                                                <Span Text="{Binding Unit}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="Disponibil"
+                                       FontSize="11"
+                                       TextColor="Green"
+                                       IsVisible="{Binding IsAvailable}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- FAB Add Button -->
+        <Button Grid.Row="2"
+                Text="+ Adaugă Produs"
+                Command="{Binding AddProductCommand}"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="White"
+                FontFamily="OpenSansSemibold"
+                CornerRadius="10"
+                HeightRequest="52"
+                Margin="12,8" />
+
+    </Grid>
+</ContentPage>

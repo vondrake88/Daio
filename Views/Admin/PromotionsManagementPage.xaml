@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Daio.Models"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Admin"
+             x:DataType="vm:PromotionsManagementViewModel"
+             x:Class="Daio.Views.Admin.PromotionsManagementPage"
+             Title="Gestionare Promoții"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <CollectionView Grid.Row="0"
+                        ItemsSource="{Binding Promotions}"
+                        SelectionMode="None"
+                        Margin="12,8">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Promotion">
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                            StrokeShape="RoundRectangle 12"
+                            Stroke="Transparent"
+                            Padding="16"
+                            Margin="0,0,0,8">
+                        <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto,Auto,Auto">
+                            <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4"
+                                   Text="{Binding Title}"
+                                   FontSize="15"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                            <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray500}"
+                                   Margin="0,2,0,4">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding DiscountPercent, StringFormat='{0:0}'}" />
+                                        <Span Text="% — " />
+                                        <Span Text="{Binding ValidFrom, StringFormat='{0:dd.MM.yyyy}'}" />
+                                        <Span Text=" → " />
+                                        <Span Text="{Binding ValidTo, StringFormat='{0:dd.MM.yyyy}'}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Switch Grid.Row="2" Grid.Column="0"
+                                    IsToggled="{Binding IsActive}"
+                                    OnColor="{StaticResource Primary}"
+                                    Scale="0.8"
+                                    HorizontalOptions="Start" />
+                            <Label Grid.Row="2" Grid.Column="1"
+                                   Text="{Binding IsActive, StringFormat='{0}'}"
+                                   FontSize="11"
+                                   TextColor="{StaticResource Gray500}"
+                                   VerticalOptions="Center" />
+                            <Button Grid.Row="2" Grid.Column="2"
+                                    Text="Editează"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditPromoCommand}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    TextColor="White"
+                                    FontSize="12"
+                                    Padding="10,4"
+                                    CornerRadius="6" />
+                            <Button Grid.Row="2" Grid.Column="3"
+                                    Text="✕"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeletePromoCommand}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="Red"
+                                    TextColor="White"
+                                    FontSize="12"
+                                    Padding="10,4"
+                                    CornerRadius="6"
+                                    Margin="4,0,0,0" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="1"
+                Text="+ Adaugă Promoție"
+                Command="{Binding AddPromoCommand}"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="White"
+                FontFamily="OpenSansSemibold"
+                CornerRadius="10"
+                HeightRequest="52"
+                Margin="12,8" />
+
+    </Grid>
+</ContentPage>

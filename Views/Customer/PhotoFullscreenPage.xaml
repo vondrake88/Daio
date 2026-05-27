@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Customer"
+             x:DataType="vm:PhotoFullscreenViewModel"
+             x:Class="Daio.Views.Customer.PhotoFullscreenPage"
+             Title="Fotografie"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="Black">
+
+    <Grid>
+        <!-- Full-Screen Image Placeholder -->
+        <BoxView BackgroundColor="{StaticResource Gray600}"
+                 HorizontalOptions="Fill"
+                 VerticalOptions="Fill" />
+
+        <Label Text="{Binding Photo.Title}"
+               FontSize="16"
+               TextColor="White"
+               HorizontalOptions="Center"
+               VerticalOptions="End"
+               Margin="0,0,0,80"
+               BackgroundColor="#88000000"
+               Padding="16,8" />
+
+        <!-- Close Button -->
+        <Button Text="✕ Închide"
+                Command="{Binding CloseCommand}"
+                BackgroundColor="#88000000"
+                TextColor="White"
+                CornerRadius="20"
+                Padding="16,8"
+                HorizontalOptions="End"
+                VerticalOptions="Start"
+                Margin="16" />
+    </Grid>
+
+</ContentPage>

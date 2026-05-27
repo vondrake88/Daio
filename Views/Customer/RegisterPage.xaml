@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Customer"
+             x:DataType="vm:RegisterViewModel"
+             x:Class="Daio.Views.Customer.RegisterPage"
+             Title="Înregistrare"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12">
+
+            <Label Text="Creați un cont"
+                   FontSize="24"
+                   FontFamily="OpenSansSemibold"
+                   TextColor="{StaticResource Primary}"
+                   Margin="0,0,0,8" />
+
+            <!-- Error -->
+            <Border BackgroundColor="#FFEEEE"
+                    StrokeShape="RoundRectangle 8"
+                    Stroke="Transparent"
+                    Padding="12"
+                    IsVisible="{Binding HasError}">
+                <Label Text="{Binding ErrorMessage}" TextColor="#CC0000" FontSize="13" />
+            </Border>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Nume complet *" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="4,0">
+                    <Entry Text="{Binding Name}" Placeholder="Numele dumneavoastră" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Email *" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="4,0">
+                    <Entry Text="{Binding Email}" Placeholder="adresa@email.com" Keyboard="Email" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Telefon *" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="4,0">
+                    <Entry Text="{Binding Phone}" Placeholder="07xx xxx xxx" Keyboard="Telephone" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Parolă *" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="4,0">
+                    <Entry Text="{Binding Password}" Placeholder="Minim 6 caractere" IsPassword="True" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Confirmați parola *" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="4,0">
+                    <Entry Text="{Binding ConfirmPassword}" Placeholder="Repetați parola" IsPassword="True" />
+                </Border>
+            </VerticalStackLayout>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource Primary}" />
+
+            <Button Text="Înregistrare"
+                    Command="{Binding RegisterCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontFamily="OpenSansSemibold"
+                    CornerRadius="10"
+                    HeightRequest="52"
+                    Margin="0,8,0,0" />
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                <Label Text="Aveți deja cont?" TextColor="{StaticResource Gray500}" FontSize="14" />
+                <Label Text="Autentificați-vă"
+                       TextColor="{StaticResource Primary}"
+                       FontSize="14"
+                       FontFamily="OpenSansSemibold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToLoginCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

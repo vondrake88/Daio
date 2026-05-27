@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Customer"
+             x:DataType="vm:QuoteRequestViewModel"
+             x:Class="Daio.Views.Customer.QuoteRequestPage"
+             Title="Cerere Ofertă"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Trimite Cerere de Ofertă"
+                   FontSize="20"
+                   FontFamily="OpenSansSemibold"
+                   TextColor="{StaticResource Primary}" />
+
+            <!-- Product Name (read-only) -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Produs" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8"
+                        Stroke="Transparent"
+                        Padding="12,10">
+                    <Label Text="{Binding ProductName}"
+                           FontSize="15"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Quantity -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Cantitate *" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8"
+                        Stroke="Transparent"
+                        Padding="4,0">
+                    <Entry Text="{Binding Quantity}"
+                           Placeholder="Introduceți cantitatea"
+                           Keyboard="Numeric" />
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Unit -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Unitate de măsură" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8"
+                        Stroke="Transparent"
+                        Padding="4,0">
+                    <Picker Title="Selectați unitatea"
+                            ItemsSource="{Binding Units}"
+                            SelectedItem="{Binding SelectedUnit}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Notes -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Observații" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8"
+                        Stroke="Transparent"
+                        Padding="4,0">
+                    <Editor Text="{Binding Notes}"
+                            Placeholder="Detalii suplimentare, adresă livrare, etc."
+                            HeightRequest="100"
+                            AutoSize="TextChanges" />
+                </Border>
+            </VerticalStackLayout>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource Primary}" />
+
+            <Button Text="Trimite Cerere"
+                    Command="{Binding SubmitCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontFamily="OpenSansSemibold"
+                    CornerRadius="10"
+                    HeightRequest="52"
+                    Margin="0,8,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

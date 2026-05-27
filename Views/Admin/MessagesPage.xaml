@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Daio.Models"
+             xmlns:converters="clr-namespace:Daio.Converters"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Admin"
+             x:DataType="vm:MessagesViewModel"
+             x:Class="Daio.Views.Admin.MessagesPage"
+             Title="Mesaje"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <ContentPage.Resources>
+        <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+    </ContentPage.Resources>
+
+    <RefreshView Command="{Binding RefreshCommand}"
+                 IsRefreshing="{Binding IsRefreshing}">
+        <CollectionView ItemsSource="{Binding Messages}"
+                        SelectionMode="None"
+                        Margin="12,8">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Message">
+                    <Border StrokeShape="RoundRectangle 12"
+                            Stroke="Transparent"
+                            Padding="16"
+                            Margin="0,0,0,8">
+                        <Border.BackgroundColor>
+                            <AppThemeBinding Light="{StaticResource Gray100}" Dark="{StaticResource Gray600}" />
+                        </Border.BackgroundColor>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MessageSelectedCommand}"
+                                                  CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="12,*,Auto" ColumnSpacing="12">
+                            <!-- Unread Dot -->
+                            <Ellipse Grid.Column="0"
+                                     WidthRequest="10"
+                                     HeightRequest="10"
+                                     Fill="{StaticResource Primary}"
+                                     IsVisible="{Binding IsRead, Converter={StaticResource InverseBoolConverter}}"
+                                     VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                <Label Text="{Binding SenderName}"
+                                       FontSize="14"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                                <Label Text="{Binding Subject}"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray500}"
+                                       MaxLines="1" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2"
+                                   Text="{Binding SentAt, StringFormat='{0:dd.MM}'}"
+                                   FontSize="11"
+                                   TextColor="{StaticResource Gray400}"
+                                   VerticalOptions="Start" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+
+</ContentPage>

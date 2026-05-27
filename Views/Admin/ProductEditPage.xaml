@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Admin"
+             x:DataType="vm:ProductEditViewModel"
+             x:Class="Daio.Views.Admin.ProductEditPage"
+             Title="{Binding Title}"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Nume produs *" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="4,0">
+                    <Entry Text="{Binding Name}" Placeholder="Denumirea produsului" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Descriere" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="4,0">
+                    <Editor Text="{Binding Description}"
+                            Placeholder="Descrierea produsului"
+                            HeightRequest="80"
+                            AutoSize="TextChanges" />
+                </Border>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                    <Label Text="Preț (RON) *" FontSize="13" TextColor="{StaticResource Gray500}" />
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                            StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="4,0">
+                        <Entry Text="{Binding Price}" Placeholder="0.00" Keyboard="Numeric" />
+                    </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label Text="Unitate *" FontSize="13" TextColor="{StaticResource Gray500}" />
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                            StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="4,0">
+                        <Picker ItemsSource="{Binding Units}" SelectedItem="{Binding Unit}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Categorie" FontSize="13" TextColor="{StaticResource Gray500}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="4,0">
+                    <Picker ItemsSource="{Binding Categories}"
+                            SelectedItem="{Binding CategoryId}"
+                            Title="Selectați categoria" />
+                </Border>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto" Padding="4,0">
+                <Label Grid.Column="0" Text="Disponibil"
+                       FontSize="15"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
+                       VerticalOptions="Center" />
+                <Switch Grid.Column="1" IsToggled="{Binding IsAvailable}" OnColor="{StaticResource Primary}" />
+            </Grid>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource Primary}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,8,0,0">
+                <Button Grid.Column="0"
+                        Text="Anulează"
+                        Command="{Binding CancelCommand}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                        TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
+                        CornerRadius="10"
+                        HeightRequest="52" />
+                <Button Grid.Column="1"
+                        Text="Salvează"
+                        Command="{Binding SaveCommand}"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        FontFamily="OpenSansSemibold"
+                        CornerRadius="10"
+                        HeightRequest="52" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

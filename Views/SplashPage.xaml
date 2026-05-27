@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Daio.Views.SplashPage"
+             Title="Daio Construct"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Primary}">
+
+    <VerticalStackLayout HorizontalOptions="Center"
+                         VerticalOptions="Center"
+                         Spacing="16">
+
+        <Label Text="DAIO"
+               FontSize="64"
+               FontFamily="OpenSansSemibold"
+               TextColor="White"
+               HorizontalTextAlignment="Center" />
+
+        <Label Text="CONSTRUCT"
+               FontSize="24"
+               FontFamily="OpenSansRegular"
+               TextColor="#F5F5F0"
+               HorizontalTextAlignment="Center"
+               CharacterSpacing="8" />
+
+        <BoxView HeightRequest="2"
+                 WidthRequest="120"
+                 Color="{StaticResource Accent}"
+                 HorizontalOptions="Center"
+                 Margin="0,8" />
+
+        <Label Text="Materiale de construcții"
+               FontSize="14"
+               TextColor="#CCCCCC"
+               HorizontalTextAlignment="Center" />
+
+        <ActivityIndicator IsRunning="True"
+                           Color="White"
+                           Margin="0,32,0,0" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

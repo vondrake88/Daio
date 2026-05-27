@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Admin"
+             x:DataType="vm:DashboardViewModel"
+             x:Class="Daio.Views.Admin.DashboardPage"
+             Title="Panou de Control"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <RefreshView Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsBusy}">
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="20">
+
+                <!-- Welcome -->
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Bun venit,"
+                           FontSize="16"
+                           TextColor="{StaticResource Gray500}" />
+                    <Label Text="{Binding AdminName}"
+                           FontSize="24"
+                           FontFamily="OpenSansSemibold"
+                           TextColor="{StaticResource Primary}" />
+                </VerticalStackLayout>
+
+                <!-- Stat Cards 2x2 -->
+                <Grid RowDefinitions="Auto,Auto"
+                      ColumnDefinitions="*,*"
+                      RowSpacing="12"
+                      ColumnSpacing="12">
+
+                    <!-- Cereri Ofertă -->
+                    <Border Grid.Row="0" Grid.Column="0"
+                            BackgroundColor="{StaticResource Primary}"
+                            StrokeShape="RoundRectangle 12"
+                            Stroke="Transparent"
+                            Padding="16">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding NavigateToQuotesCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding PendingQuotes}"
+                                   FontSize="36"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White" />
+                            <Label Text="Cereri Ofertă"
+                                   FontSize="13"
+                                   TextColor="#CCCCCC" />
+                            <Label Text="în așteptare"
+                                   FontSize="11"
+                                   TextColor="{StaticResource Accent}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Mesaje Necitite -->
+                    <Border Grid.Row="0" Grid.Column="1"
+                            BackgroundColor="{StaticResource PrimaryDark}"
+                            StrokeShape="RoundRectangle 12"
+                            Stroke="Transparent"
+                            Padding="16">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding NavigateToMessagesCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding UnreadMessages}"
+                                   FontSize="36"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White" />
+                            <Label Text="Mesaje"
+                                   FontSize="13"
+                                   TextColor="#CCCCCC" />
+                            <Label Text="necitite"
+                                   FontSize="11"
+                                   TextColor="{StaticResource Accent}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Produse -->
+                    <Border Grid.Row="1" Grid.Column="0"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                            StrokeShape="RoundRectangle 12"
+                            Stroke="Transparent"
+                            Padding="16">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding NavigateToCatalogCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding TotalProducts}"
+                                   FontSize="36"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="{StaticResource Primary}" />
+                            <Label Text="Produse"
+                                   FontSize="13"
+                                   TextColor="{StaticResource Gray500}" />
+                            <Label Text="în catalog"
+                                   FontSize="11"
+                                   TextColor="{StaticResource Gray400}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Clienți -->
+                    <Border Grid.Row="1" Grid.Column="1"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                            StrokeShape="RoundRectangle 12"
+                            Stroke="Transparent"
+                            Padding="16">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding NavigateToCustomersCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding TotalCustomers}"
+                                   FontSize="36"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="{StaticResource Primary}" />
+                            <Label Text="Clienți"
+                                   FontSize="13"
+                                   TextColor="{StaticResource Gray500}" />
+                            <Label Text="înregistrați"
+                                   FontSize="11"
+                                   TextColor="{StaticResource Gray400}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- Recent Activity -->
+                <Label Text="Activitate Recentă"
+                       FontSize="18"
+                       FontFamily="OpenSansSemibold"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+
+                <!-- Empty state -->
+                <Border IsVisible="{Binding NoActivity}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="Transparent"
+                        Padding="16">
+                    <Label Text="Nu există activitate recentă."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray500}"
+                           HorizontalTextAlignment="Center" />
+                </Border>
+
+                <!-- Activity list -->
+                <Border IsVisible="{Binding HasActivity}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="Transparent"
+                        Padding="0">
+                    <CollectionView ItemsSource="{Binding RecentActivity}" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ActivityItem">
+                                <VerticalStackLayout>
+                                    <Grid ColumnDefinitions="*,Auto" Padding="16,12" ColumnSpacing="8">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding Text}"
+                                               FontSize="13"
+                                               TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}"
+                                               LineBreakMode="TailTruncation" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding TimeLabel}"
+                                               FontSize="11"
+                                               TextColor="{StaticResource Gray400}"
+                                               VerticalOptions="Center" />
+                                    </Grid>
+                                    <BoxView HeightRequest="1"
+                                             BackgroundColor="{StaticResource Gray200}"
+                                             Margin="16,0" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>

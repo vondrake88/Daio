@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Daio.Views.Admin.StaffLoginPage"
+             Title="Autentificare Personal"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#1A0000">
+
+    <VerticalStackLayout HorizontalOptions="Center"
+                         VerticalOptions="Center"
+                         WidthRequest="320"
+                         Spacing="0">
+
+        <!-- Logo -->
+        <Label Text="DAIO"
+               FontSize="48"
+               FontFamily="OpenSansSemibold"
+               TextColor="White"
+               HorizontalTextAlignment="Center" />
+        <Label Text="ADMIN"
+               FontSize="16"
+               TextColor="{StaticResource Accent}"
+               HorizontalTextAlignment="Center"
+               CharacterSpacing="6"
+               Margin="0,0,0,40" />
+
+        <!-- Card -->
+        <Border BackgroundColor="#2A0000"
+                StrokeShape="RoundRectangle 16"
+                Stroke="#3A0000"
+                Padding="24">
+            <VerticalStackLayout Spacing="16">
+
+                <Label Text="Acces Restricționat"
+                       FontSize="18"
+                       FontFamily="OpenSansSemibold"
+                       TextColor="White"
+                       HorizontalTextAlignment="Center" />
+
+                <Border BackgroundColor="#1A0000"
+                        StrokeShape="RoundRectangle 8"
+                        Stroke="Transparent"
+                        Padding="4,0">
+                    <Entry x:Name="EmailEntry"
+                           Placeholder="Email"
+                           PlaceholderColor="{StaticResource Gray500}"
+                           TextColor="White"
+                           Keyboard="Email" />
+                </Border>
+
+                <Border BackgroundColor="#1A0000"
+                        StrokeShape="RoundRectangle 8"
+                        Stroke="Transparent"
+                        Padding="4,0">
+                    <Entry x:Name="PasswordEntry"
+                           Placeholder="Parolă"
+                           PlaceholderColor="{StaticResource Gray500}"
+                           TextColor="White"
+                           IsPassword="True" />
+                </Border>
+
+                <Button Text="Autentificare"
+                        Clicked="OnLoginClicked"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        FontFamily="OpenSansSemibold"
+                        CornerRadius="8"
+                        HeightRequest="48" />
+
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+
+</ContentPage>

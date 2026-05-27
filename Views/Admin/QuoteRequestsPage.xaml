@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Daio.Models"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Admin"
+             x:DataType="vm:QuoteRequestsViewModel"
+             x:Class="Daio.Views.Admin.QuoteRequestsPage"
+             Title="Cereri Ofertă"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Filter Picker -->
+        <Border Grid.Row="0"
+                BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                StrokeShape="RoundRectangle 0"
+                Stroke="Transparent"
+                Padding="12,4">
+            <Picker Title="Filtrează după status"
+                    ItemsSource="{Binding Filters}"
+                    SelectedItem="{Binding SelectedFilter}" />
+        </Border>
+
+        <RefreshView Grid.Row="1"
+                     Command="{Binding RefreshCommand}"
+                     IsRefreshing="{Binding IsRefreshing}">
+            <CollectionView ItemsSource="{Binding Requests}"
+                            SelectionMode="None"
+                            Margin="12,8">
+                <CollectionView.EmptyView>
+                    <Label Text="Nu există cereri pentru filtrul selectat."
+                           HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource Gray500}"
+                           Margin="0,40" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:QuoteRequest">
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                                StrokeShape="RoundRectangle 12"
+                                Stroke="Transparent"
+                                Padding="16"
+                                Margin="0,0,0,8">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RequestSelectedCommand}"
+                                                      CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto">
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding CustomerName}"
+                                       FontSize="15"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                                <Label Grid.Row="0" Grid.Column="1"
+                                       Text="{Binding Status}"
+                                       FontSize="12"
+                                       TextColor="{StaticResource Accent}"
+                                       FontFamily="OpenSansSemibold" />
+                                <Label Grid.Row="1" Grid.ColumnSpan="2"
+                                       Text="{Binding ProductName}"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Gray500}"
+                                       Margin="0,2,0,0" />
+                                <Label Grid.Row="2" Grid.Column="0"
+                                       FontSize="12"
+                                       TextColor="{StaticResource Gray400}"
+                                       Margin="0,2,0,0">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Quantity}" />
+                                            <Span Text=" " />
+                                            <Span Text="{Binding Unit}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label Grid.Row="2" Grid.Column="1"
+                                       Text="{Binding CreatedAt, StringFormat='{0:dd.MM.yyyy}'}"
+                                       FontSize="12"
+                                       TextColor="{StaticResource Gray400}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+</ContentPage>

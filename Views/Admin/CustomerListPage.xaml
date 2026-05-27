@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Daio.Models"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Admin"
+             x:DataType="vm:CustomerListViewModel"
+             x:Class="Daio.Views.Admin.CustomerListPage"
+             x:Name="PageRoot"
+             Title="Clienți"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <CollectionView ItemsSource="{Binding Customers}"
+                    SelectionMode="None"
+                    Margin="12,8">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:User">
+                <Border StrokeShape="RoundRectangle 12"
+                        Stroke="Transparent"
+                        Padding="16"
+                        Margin="0,0,0,8">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsBanned}" Value="True">
+                            <Setter Property="BackgroundColor" Value="#FFF0F0" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsBanned}" Value="False">
+                            <Setter Property="BackgroundColor" Value="#E1E1E1" />
+                        </DataTrigger>
+                    </Border.Triggers>
+
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+
+                        <!-- Avatar -->
+                        <Border Grid.Column="0"
+                                BackgroundColor="{StaticResource Primary}"
+                                StrokeShape="Ellipse"
+                                Stroke="Transparent"
+                                WidthRequest="44"
+                                HeightRequest="44"
+                                VerticalOptions="Center">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsBanned}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="#AAAAAA" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Label Text="{Binding Name[0]}"
+                                   TextColor="White"
+                                   FontSize="18"
+                                   FontFamily="OpenSansSemibold"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+
+                        <!-- Name + email + phone + banned badge -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{Binding Name}"
+                                       FontSize="15"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="{StaticResource Gray900}" />
+                                <Border BackgroundColor="#CC0000"
+                                        StrokeShape="RoundRectangle 4"
+                                        Stroke="Transparent"
+                                        Padding="6,2"
+                                        IsVisible="{Binding IsBanned}">
+                                    <Label Text="BLOCAT"
+                                           FontSize="10"
+                                           FontFamily="OpenSansSemibold"
+                                           TextColor="White" />
+                                </Border>
+                            </HorizontalStackLayout>
+                            <Label Text="{Binding Email}"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray500}" />
+                            <Label Text="{Binding Phone}"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Primary}" />
+                        </VerticalStackLayout>
+
+                        <!-- Ban / Unban button -->
+                        <Button Grid.Column="2"
+                                FontSize="11"
+                                FontFamily="OpenSansSemibold"
+                                CornerRadius="8"
+                                HeightRequest="36"
+                                WidthRequest="88"
+                                VerticalOptions="Center"
+                                Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.BanToggleCommand}"
+                                CommandParameter="{Binding .}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsBanned}" Value="False">
+                                    <Setter Property="Text" Value="Blochează" />
+                                    <Setter Property="BackgroundColor" Value="OrangeRed" />
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsBanned}" Value="True">
+                                    <Setter Property="Text" Value="Deblochează" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <!-- Delete button -->
+                        <Button Grid.Column="3"
+                                Text="Șterge"
+                                FontSize="11"
+                                FontFamily="OpenSansSemibold"
+                                BackgroundColor="Transparent"
+                                TextColor="#CC0000"
+                                BorderColor="#CC0000"
+                                BorderWidth="1.5"
+                                CornerRadius="8"
+                                HeightRequest="36"
+                                WidthRequest="72"
+                                VerticalOptions="Center"
+                                Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.DeleteCommand}"
+                                CommandParameter="{Binding .}" />
+
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+
+</ContentPage>

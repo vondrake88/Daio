@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Admin"
+             x:DataType="vm:QuoteDetailViewModel"
+             x:Class="Daio.Views.Admin.QuoteDetailPage"
+             Title="{Binding Title}"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Info Card -->
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Grid.Column="0" Text="Client:" FontSize="13" TextColor="{StaticResource Gray500}" />
+                        <Label Grid.Column="1" Text="{Binding Quote.CustomerName}" FontSize="13"
+                               FontFamily="OpenSansSemibold"
+                               TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Grid.Column="0" Text="Produs:" FontSize="13" TextColor="{StaticResource Gray500}" />
+                        <Label Grid.Column="1" Text="{Binding Quote.ProductName}" FontSize="13"
+                               TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Grid.Column="0" Text="Cantitate:" FontSize="13" TextColor="{StaticResource Gray500}" />
+                        <Label Grid.Column="1" FontSize="13"
+                               TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding Quote.Quantity}" />
+                                    <Span Text=" " />
+                                    <Span Text="{Binding Quote.Unit}" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Grid.Column="0" Text="Data:" FontSize="13" TextColor="{StaticResource Gray500}" />
+                        <Label Grid.Column="1" Text="{Binding Quote.CreatedAt, StringFormat='{0:dd.MM.yyyy HH:mm}'}"
+                               FontSize="13"
+                               TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Notes -->
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Observații / Detalii cerere"
+                       FontSize="16"
+                       FontFamily="OpenSansSemibold"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="Transparent"
+                        Padding="16">
+                    <Label Text="{Binding Quote.Notes}"
+                           FontSize="13"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray700}, Dark={StaticResource Gray300}}"
+                           LineHeight="1.6"
+                           LineBreakMode="WordWrap" />
+                </Border>
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="1" BackgroundColor="{StaticResource Gray200}" />
+
+            <!-- Status Update -->
+            <Label Text="Actualizare Status"
+                   FontSize="16"
+                   FontFamily="OpenSansSemibold"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                    StrokeShape="RoundRectangle 8"
+                    Stroke="Transparent"
+                    Padding="4,0">
+                <Picker Title="Selectați statusul"
+                        ItemsSource="{Binding StatusOptions}"
+                        SelectedItem="{Binding SelectedStatus}" />
+            </Border>
+
+            <Button Text="Actualizează Status"
+                    Command="{Binding UpdateStatusCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontFamily="OpenSansSemibold"
+                    CornerRadius="10"
+                    HeightRequest="52" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

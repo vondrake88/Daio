@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Customer"
+             x:DataType="vm:LoginViewModel"
+             x:Class="Daio.Views.Customer.LoginPage"
+             Title="Autentificare"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32" Spacing="0" VerticalOptions="Center">
+
+            <!-- Logo -->
+            <VerticalStackLayout Spacing="4" Margin="0,0,0,40">
+                <Label Text="DAIO"
+                       FontSize="48"
+                       FontFamily="OpenSansSemibold"
+                       TextColor="{StaticResource Primary}"
+                       HorizontalTextAlignment="Center" />
+                <Label Text="CONSTRUCT"
+                       FontSize="16"
+                       TextColor="{StaticResource Gray500}"
+                       HorizontalTextAlignment="Center"
+                       CharacterSpacing="4" />
+            </VerticalStackLayout>
+
+            <!-- Error Message -->
+            <Border BackgroundColor="#FFEEEE"
+                    StrokeShape="RoundRectangle 8"
+                    Stroke="Transparent"
+                    Padding="12"
+                    IsVisible="{Binding HasError}"
+                    Margin="0,0,0,16">
+                <Label Text="{Binding ErrorMessage}"
+                       TextColor="#CC0000"
+                       FontSize="13" />
+            </Border>
+
+            <!-- Email -->
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                    StrokeShape="RoundRectangle 10"
+                    Stroke="Transparent"
+                    Padding="4,0"
+                    Margin="0,0,0,12">
+                <Entry Text="{Binding Email}"
+                       Placeholder="Email"
+                       Keyboard="Email"
+                       ReturnType="Next" />
+            </Border>
+
+            <!-- Password -->
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                    StrokeShape="RoundRectangle 10"
+                    Stroke="Transparent"
+                    Padding="4,0"
+                    Margin="0,0,0,24">
+                <Entry Text="{Binding Password}"
+                       Placeholder="Parolă"
+                       IsPassword="True"
+                       ReturnType="Done" />
+            </Border>
+
+            <!-- Login Button -->
+            <Button Text="Autentificare"
+                    Command="{Binding LoginCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontFamily="OpenSansSemibold"
+                    CornerRadius="10"
+                    HeightRequest="52"
+                    Margin="0,0,0,16" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource Primary}"
+                               Margin="0,0,0,16" />
+
+            <!-- Register Link -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                <Label Text="Nu aveți cont?"
+                       TextColor="{StaticResource Gray500}"
+                       FontSize="14" />
+                <Label Text="Înregistrați-vă"
+                       TextColor="{StaticResource Primary}"
+                       FontSize="14"
+                       FontFamily="OpenSansSemibold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToRegisterCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+            <!-- Guest Link -->
+            <Label Text="Continuă ca oaspete"
+                   TextColor="{StaticResource Gray400}"
+                   FontSize="13"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,16,0,0">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ContinueAsGuestCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

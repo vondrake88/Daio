@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Daio.ViewModels.Customer"
+             x:DataType="vm:AccountViewModel"
+             x:Class="Daio.Views.Customer.AccountPage"
+             Title="Cont"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <!-- ── NOT LOGGED IN ── -->
+            <VerticalStackLayout IsVisible="{Binding IsNotAuthenticated}" Spacing="16">
+
+                <Label Text="Contul Meu"
+                       FontSize="26"
+                       FontFamily="OpenSansSemibold"
+                       TextColor="{StaticResource Primary}"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,16,0,8" />
+
+                <Label Text="Autentifică-te pentru a accesa cererile tale, produsele favorite și mai mult."
+                       FontSize="14"
+                       TextColor="{StaticResource Gray500}"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,0,0,8" />
+
+                <Button Text="Autentificare"
+                        Command="{Binding LoginCommand}"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        FontFamily="OpenSansSemibold"
+                        CornerRadius="10"
+                        HeightRequest="52" />
+
+                <Button Text="Înregistrare cont nou"
+                        Command="{Binding RegisterCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Primary}"
+                        BorderColor="{StaticResource Primary}"
+                        BorderWidth="1.5"
+                        FontFamily="OpenSansSemibold"
+                        CornerRadius="10"
+                        HeightRequest="52" />
+
+            </VerticalStackLayout>
+
+            <!-- ── LOGGED IN ── -->
+            <VerticalStackLayout IsVisible="{Binding IsAuthenticated}" Spacing="16">
+
+                <!-- Avatar + name -->
+                <Border BackgroundColor="{StaticResource Primary}"
+                        StrokeShape="RoundRectangle 50"
+                        Stroke="Transparent"
+                        WidthRequest="72"
+                        HeightRequest="72"
+                        HorizontalOptions="Center"
+                        Margin="0,16,0,0">
+                    <Label Text="D"
+                           FontSize="32"
+                           FontFamily="OpenSansSemibold"
+                           TextColor="White"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+
+                <Label Text="{Binding UserName}"
+                       FontSize="20"
+                       FontFamily="OpenSansSemibold"
+                       HorizontalTextAlignment="Center"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+
+                <Label Text="{Binding UserEmail}"
+                       FontSize="13"
+                       HorizontalTextAlignment="Center"
+                       TextColor="{StaticResource Gray500}" />
+
+                <!-- Menu items -->
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="Transparent"
+                        Margin="0,8,0,0">
+                    <VerticalStackLayout>
+
+                        <!-- My requests -->
+                        <Grid Padding="16,14" ColumnDefinitions="*,Auto">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding MyRequestsCommand}" />
+                            </Grid.GestureRecognizers>
+                            <Label Grid.Column="0"
+                                   Text="Cererile mele"
+                                   FontSize="15"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                            <Label Grid.Column="1" Text="›"
+                                   FontSize="18" TextColor="{StaticResource Gray400}" />
+                        </Grid>
+
+                        <BoxView HeightRequest="1" BackgroundColor="{StaticResource Gray200}" Margin="16,0" />
+
+                        <!-- Favorites -->
+                        <Grid Padding="16,14" ColumnDefinitions="*,Auto">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding FavoritesCommand}" />
+                            </Grid.GestureRecognizers>
+                            <Label Grid.Column="0"
+                                   Text="Produse favorite"
+                                   FontSize="15"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                            <Label Grid.Column="1" Text="›"
+                                   FontSize="18" TextColor="{StaticResource Gray400}" />
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="Deconectare"
+                        Command="{Binding LogoutCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Primary}"
+                        BorderColor="{StaticResource Primary}"
+                        BorderWidth="1.5"
+                        CornerRadius="10"
+                        HeightRequest="48"
+                        Margin="0,8,0,0" />
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
